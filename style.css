@@ -776,7 +776,7 @@ svg.lucide {
 
 .section {
   position: relative;
-  padding: 52px 0 64px;
+  padding: 72px 0 88px;
   background-color: var(--bg-primary);
 }
 
@@ -814,12 +814,12 @@ svg.lucide {
 }
 
 .section-title {
-  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   font-weight: 800;
   color: var(--text-heading);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  margin-bottom: 8px;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
   text-wrap: balance;
 }
 
@@ -834,7 +834,7 @@ svg.lucide {
    ========================================================================== */
 
 .section-overview {
-  padding: 36px 0 54px;
+  padding: 56px 0 72px;
   isolation: isolate;
 }
 
@@ -846,6 +846,19 @@ svg.lucide {
   background:
     radial-gradient(620px circle at 84% 12%, rgba(2, 132, 199, 0.08), transparent 68%),
     radial-gradient(520px circle at 6% 88%, rgba(37, 99, 235, 0.06), transparent 68%);
+}
+
+/* Engineering graph-paper grid that fades out below the hero */
+.overview-ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0.35) 320px, transparent 560px);
+  mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0.35) 320px, transparent 560px);
 }
 
 .overview-bento-grid {
@@ -889,21 +902,84 @@ svg.lucide {
   flex-direction: column;
 }
 
+/* Hero stage: the name, one line of role, the actions and four hard numbers own the first screen */
+.hero-stage {
+  padding: 28px 0 44px;
+}
+
+.hero-stage .eyebrow-code {
+  margin-bottom: 18px;
+}
+
 .hero-title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(2.6rem, 7vw, 5rem);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   color: var(--text-heading);
-  margin-bottom: 10px;
+  margin-bottom: 18px;
+  text-wrap: balance;
 }
 
 .hero-tagline {
-  font-size: 0.99rem;
-  font-weight: 600;
-  color: var(--text-heading);
-  line-height: 1.48;
-  margin-bottom: 12px;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 500;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin-bottom: 26px;
+  text-wrap: pretty;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 40px;
+}
+
+.hero-cta-row .status-pill {
+  margin: 0;
+}
+
+/* KPI strip: hairline-ruled numbers, no cards */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.kpi-item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 18px 20px 4px 0;
+  min-width: 0;
+}
+
+.kpi-item + .kpi-item {
+  padding-left: 20px;
+  border-left: 1px solid var(--border-light);
+}
+
+.kpi-value {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-wrap: balance;
 }
 
 /* One-line value proposition under the tagline */
@@ -1299,11 +1375,11 @@ svg.lucide {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  padding: 24px 24px 18px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 13px;
   min-width: 0;
+  overflow: hidden;
   cursor: pointer;
   transition:
     transform var(--dur-base) var(--ease-out),
@@ -1320,6 +1396,14 @@ svg.lucide {
 .project-card:has(.project-open:focus-visible) {
   outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 13px;
+  padding: 22px 26px 20px;
 }
 
 .project-card-meta {
@@ -1363,11 +1447,11 @@ svg.lucide {
 }
 
 .project-title {
-  font-size: 1.12rem;
+  font-size: 1.28rem;
   font-weight: 800;
   color: var(--text-heading);
-  line-height: 1.32;
-  letter-spacing: -0.015em;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
   margin-bottom: 0;
   text-wrap: balance;
 }
@@ -1394,14 +1478,16 @@ svg.lucide {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background-color: var(--bg-alt);
-  border: 1px solid var(--border-kpi);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
-  font-size: 0.82rem;
+  padding: 0 0 0 12px;
+  border-left: 3px solid var(--accent-primary);
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--accent-soft-text);
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.project-outcome-badge .lucide {
+  display: none;
 }
 
 .project-outcome-badge .lucide {
@@ -3011,31 +3097,23 @@ svg.lucide {
    ========================================================================== */
 
 .project-cover {
-  margin: 0 0 2px;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
+  position: relative;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
   background-color: var(--surface);
   overflow: hidden;
 }
 
+/* The old fake window bar is gone: its label repeated the org and date shown under the photo,
+   and the photo keeps its own aria-label. */
 .cover-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  padding: 0 64px;
-  background-color: #F1F5F9;
-  border-bottom: 1px solid var(--border-light);
+  display: none;
 }
 
 .cover-dots {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  display: inline-flex;
-  gap: 6px;
-  transform: translateY(-50%);
+  display: none;
 }
 
 .cover-dots i {
@@ -3059,7 +3137,7 @@ svg.lucide {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #F1F5F9;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -3067,7 +3145,7 @@ svg.lucide {
 .cover-media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: var(--bg-alt);
 }
@@ -3113,8 +3191,8 @@ svg.lucide {
 
 .cover-tag {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 12px;
+  left: 12px;
   z-index: 2;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
@@ -3137,8 +3215,8 @@ svg.lucide {
 
 .cover-live {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -3173,8 +3251,8 @@ svg.lucide {
 
 .cover-kpi {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: 14px;
+  bottom: 14px;
   z-index: 2;
   display: inline-flex;
   align-items: baseline;
@@ -3193,8 +3271,9 @@ svg.lucide {
 
 .cover-kpi b {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
@@ -3237,13 +3316,6 @@ svg.lucide {
 .project-card:hover .project-cover.is-on .cover-split {
   transform: scale(1.035);
   transition-duration: 1200ms;
-}
-
-@media (max-width: 480px) {
-  .cover-bar {
-    justify-content: flex-start;
-    padding: 0 12px 0 56px;
-  }
 }
 
 /* Phones: header shows avatar + language + CV + menu; the name is already the hero title */
@@ -3723,6 +3795,149 @@ svg.lucide {
 }
 
 /* ==========================================================================
+   Overview cards v2 — experience timeline & right-hand cards
+   (placed before the responsive block so its breakpoints still win)
+   ========================================================================== */
+
+.bento-profile {
+  padding: 34px 36px 30px;
+  gap: 28px;
+}
+
+.bento-profile .hero-value {
+  max-width: none;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.experience-block {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.block-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.block-kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.experience-list {
+  gap: 30px;
+}
+
+.experience-item {
+  padding-left: 22px;
+}
+
+.experience-head {
+  margin-bottom: 4px;
+}
+
+.experience-org {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.experience-role {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-sky-ink);
+}
+
+.experience-points {
+  gap: 9px;
+}
+
+.experience-points li {
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.experience-points strong {
+  color: var(--accent-soft-text);
+}
+
+/* Right-hand cards: quiet header, no tinted bar */
+.bento-card-header {
+  padding: 18px 24px 14px;
+  background-color: transparent;
+}
+
+.bento-card-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bento-card-code::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.credential-row {
+  padding: 18px 24px;
+  gap: 8px;
+}
+
+.credential-value {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cert-list {
+  gap: 10px;
+}
+
+.cert-thumb {
+  width: 88px;
+  height: 50px;
+}
+
+.cert-name {
+  font-size: 0.9rem;
+}
+
+.cert-meta {
+  font-size: 0.72rem;
+}
+
+.tool-group {
+  padding: 18px 24px 20px;
+}
+
+.tool-group-head {
+  margin-bottom: 12px;
+}
+
+.tool-group-title {
+  font-size: 0.92rem;
+}
+
+.tool-chip-list {
+  gap: 8px;
+}
+
+.tool-chip {
+  padding: 5px 10px;
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (1440px Desktop -> Tablet -> 375px Mobile)
    ========================================================================== */
 
@@ -3760,15 +3975,38 @@ svg.lucide {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-item:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .kpi-item:nth-child(n + 3) {
+    border-top: 1px solid var(--border-light);
+    margin-top: 14px;
+    padding-top: 18px;
+  }
 }
 
 @media (max-width: 720px) {
   .section {
-    padding: 40px 0 48px;
+    padding: 48px 0 56px;
   }
 
   .section-overview {
-    padding: 24px 0 40px;
+    padding: 32px 0 44px;
+  }
+
+  .hero-stage {
+    padding: 8px 0 32px;
+  }
+
+  .hero-cta-row {
+    margin-bottom: 30px;
   }
 
   .bento-profile {
@@ -3783,8 +4021,8 @@ svg.lucide {
     padding-right: 18px;
   }
 
-  .project-card {
-    padding: 20px 18px 16px;
+  .project-body {
+    padding: 18px 18px 16px;
   }
 
   .modal-sections-grid {
