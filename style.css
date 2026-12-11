@@ -3795,6 +3795,149 @@ svg.lucide {
 }
 
 /* ==========================================================================
+   Overview cards v2 — experience timeline & right-hand cards
+   (placed before the responsive block so its breakpoints still win)
+   ========================================================================== */
+
+.bento-profile {
+  padding: 34px 36px 30px;
+  gap: 28px;
+}
+
+.bento-profile .hero-value {
+  max-width: none;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.experience-block {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.block-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.block-kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.experience-list {
+  gap: 30px;
+}
+
+.experience-item {
+  padding-left: 22px;
+}
+
+.experience-head {
+  margin-bottom: 4px;
+}
+
+.experience-org {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.experience-role {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-sky-ink);
+}
+
+.experience-points {
+  gap: 9px;
+}
+
+.experience-points li {
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.experience-points strong {
+  color: var(--accent-soft-text);
+}
+
+/* Right-hand cards: quiet header, no tinted bar */
+.bento-card-header {
+  padding: 18px 24px 14px;
+  background-color: transparent;
+}
+
+.bento-card-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bento-card-code::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.credential-row {
+  padding: 18px 24px;
+  gap: 8px;
+}
+
+.credential-value {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cert-list {
+  gap: 10px;
+}
+
+.cert-thumb {
+  width: 88px;
+  height: 50px;
+}
+
+.cert-name {
+  font-size: 0.9rem;
+}
+
+.cert-meta {
+  font-size: 0.72rem;
+}
+
+.tool-group {
+  padding: 18px 24px 20px;
+}
+
+.tool-group-head {
+  margin-bottom: 12px;
+}
+
+.tool-group-title {
+  font-size: 0.92rem;
+}
+
+.tool-chip-list {
+  gap: 8px;
+}
+
+.tool-chip {
+  padding: 5px 10px;
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (1440px Desktop -> Tablet -> 375px Mobile)
    ========================================================================== */
 
