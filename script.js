@@ -1682,6 +1682,7 @@
       return `
         <article class="project-card reveal-item${revealed}" data-project-id="${project.id}">
           ${visualMarkup}
+          <div class="project-body">
           <div class="project-card-meta">
             <span class="project-org-tag">
               <i data-lucide="building-2" class="icon-xs"></i>
@@ -1711,6 +1712,7 @@
               <i data-lucide="arrow-up-right" class="icon-sm"></i>
             </span>
             <span class="project-card-actions">${mediaMarkup}${externalMarkup}${demoMarkup}</span>
+          </div>
           </div>
         </article>`;
     }).join('');
