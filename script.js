@@ -198,6 +198,14 @@
 
       overviewEyebrow: '01 // SINH VIÊN NĂM CUỐI · ĐH BÁCH KHOA TP.HCM (HCMUT)',
       heroName: 'Phạm Anh Tuấn',
+      kpi1Label: 'OEE đo được · máy tạo hạt HDPE',
+      kpi1Value: '≈40,7%',
+      kpi2Label: 'Mã màu đồng bộ BOM/Routing trên SAP',
+      kpi2Value: '217',
+      kpi3Label: 'Lỗi 5S đã khắc phục · đợt đánh giá 18–20/11',
+      kpi3Value: '10/10',
+      kpi4Label: 'Video TikTok điều phối · dự án L’Oréal VN',
+      kpi4Value: '70+',
       heroTagline:
         'Kế hoạch & Điều độ Sản xuất (Production Planning) · Hỗ trợ Cải tiến Lean/OEE & Tự động hóa Báo cáo',
       heroStatus: 'Sẵn sàng làm việc Full-time · TP.HCM · Đồng Nai · Bình Dương',
@@ -333,6 +341,14 @@
 
       overviewEyebrow: '01 // FINAL-YEAR STUDENT · HCMUT (SCHOOL OF INDUSTRIAL MANAGEMENT)',
       heroName: 'Pham Anh Tuan',
+      kpi1Label: 'Measured OEE · HDPE pelletizing line',
+      kpi1Value: '≈40.7%',
+      kpi2Label: 'Color SKUs aligned in SAP BOM/Routing',
+      kpi2Value: '217',
+      kpi3Label: '5S findings fixed · Nov 18–20 audit',
+      kpi3Value: '10/10',
+      kpi4Label: 'TikTok videos coordinated · L’Oréal VN project',
+      kpi4Value: '70+',
       heroTagline:
         'Production Planning & Scheduling · Lean/OEE & Operations Reporting Automation',
       heroStatus: 'Available for Full-Time Roles · HCMC · Dong Nai · Binh Duong',
