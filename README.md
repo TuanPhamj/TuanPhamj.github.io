@@ -1,7 +1,9 @@
 # TuanPhamj.github.io
 
 Bilingual (VI | EN) 2-section portfolio of Phạm Anh Tuấn — Production Planning, Lean & Operations Analytics.
-Static site for GitHub Pages: `index.html`, `style.css`, `script.js`, `print.css`. No build step.
+Static site for GitHub Pages: `index.html`, `style.css`, `style-visuals.css`, `script.js`, `print.css`. No build step.
+
+Styles: `style.css` holds the 2027 editorial design (tokens, header, hero, overview, project cards, modal chrome, responsive). `style-visuals.css` holds the data visuals (SMED, OEE, Gantt, QR flow), project covers, reveal/motion and toast; it is loaded first so page rules win.
 
 ## Quality checks (dev only)
 
