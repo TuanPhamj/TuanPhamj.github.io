@@ -103,3 +103,18 @@ test.describe('3D tilt (pointer devices, motion allowed)', () => {
     expect(await card.evaluate((el) => el.style.getPropertyValue('--tilt-y'))).toBe('0deg');
   });
 });
+
+test.describe('scroll-linked 3D (motion allowed)', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('section title tilts with its position and levels off at viewport centre', async ({ page }) => {
+    await openPage(page, 'vi');
+    const title = page.locator('#projects-title');
+    const readRx = () => title.evaluate((el) => parseFloat(el.style.getPropertyValue('--scroll-rx')));
+    // Title starts below the fold: positive tilt (p clamped to +1, max 10deg)
+    await expect.poll(readRx).toBeGreaterThan(5);
+    await title.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    // Centred: near-flat (under 2deg; the sticky header and taller mobile titles shift the centre slightly)
+    await expect.poll(async () => Math.abs(await readRx())).toBeLessThan(2);
+  });
+});

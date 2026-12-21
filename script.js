@@ -1507,6 +1507,28 @@
     requestAnimationFrame(updateScroll);
   }
 
+  /* Scroll-linked 3D: [data-scroll-3d] elements tip toward the plane as they pass the
+     viewport centre. Sets --scroll-rx (deg) only; the rotation is applied in style.css
+     with the `rotate` property. Skipped under prefers-reduced-motion. */
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateScroll3D(viewport) {
+    const els = document.querySelectorAll('[data-scroll-3d]');
+    if (!els.length) return;
+    els.forEach((el) => {
+      if (reduceMotionQuery.matches) {
+        el.style.setProperty('--scroll-rx', '0deg');
+        return;
+      }
+      const max = parseFloat(el.getAttribute('data-scroll-3d-max')) || 8;
+      const rect = el.getBoundingClientRect();
+      const centre = rect.top + rect.height / 2;
+      // p runs from -1 (element at top edge) to +1 (element at bottom edge); 0 at viewport centre
+      const p = Math.min(1, Math.max(-1, (centre - viewport / 2) / (viewport / 2)));
+      el.style.setProperty('--scroll-rx', `${(p * max).toFixed(2)}deg`);
+    });
+  }
+
   function updateScroll() {
     scrollTicking = false;
 
@@ -1524,6 +1546,7 @@
 
     if (dom.progressBar) dom.progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
     if (dom.header) dom.header.classList.toggle('is-scrolled', y > 8);
+    updateScroll3D(viewport);
     setActiveSection(spy);
   }
 

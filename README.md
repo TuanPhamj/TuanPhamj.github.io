@@ -17,6 +17,7 @@ Styles: `style.css` holds the 2027 editorial design (tokens, header, hero, overv
 
 - `[data-tilt]` elements (project cards, KPI tiles, hero block) tilt toward the pointer with a soft glare. `initTilt()` in `script.js` sets `--tilt-x/--tilt-y/--glare-x/--glare-y`; `style.css` applies them.
 - Project cards tip into place on reveal (`rotate: x`), and the detail modal swings in with a 3D entrance.
+- Scroll-linked 3D: elements marked `data-scroll-3d` (the projects title and KPI strip) tip toward the plane as they pass the viewport centre. `updateScroll3D()` in `script.js` writes `--scroll-rx`; `style.css` applies it with `rotate`.
 - Reveal uses the `translate`/`rotate` properties, so `transform` stays free for the tilt.
 - Only for fine pointers (mouse). Touch devices and `prefers-reduced-motion` get flat cards and no 3D entrance.
 

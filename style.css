@@ -1603,6 +1603,17 @@ button {
   perspective: 1400px;
 }
 
+/* Scroll-linked tilt: --scroll-rx is written by updateScroll3D() in script.js */
+.section-header,
+.kpi-strip {
+  perspective: 900px;
+}
+
+[data-scroll-3d] {
+  rotate: x var(--scroll-rx, 0deg);
+  transform-origin: 50% 50%;
+}
+
 .hero-stage,
 .kpi-item {
   transform-origin: center;
@@ -1773,7 +1784,10 @@ button {
   .project-card:hover {
     translate: none;
   }
-  /* No pointer tilt, no 3D entrance, no 3D modal swing */
+  /* No pointer tilt, no 3D entrance, no scroll tilt, no 3D modal swing */
+  [data-scroll-3d] {
+    rotate: none;
+  }
   [data-tilt] {
     transform: none !important;
   }
