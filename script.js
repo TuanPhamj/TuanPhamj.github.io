@@ -169,6 +169,8 @@
   const I18N = {
     vi: {
       pageTitle: 'Phạm Anh Tuấn — Kế hoạch Sản xuất, Lean & Phân tích Dữ liệu Vận hành',
+      metaDescription:
+        'Phạm Anh Tuấn — Kế hoạch & Điều độ Sản xuất (Production Planning), Cải tiến Lean & OEE, SAP (MM/PP) và Tự động hóa Báo cáo Vận hành.',
       skipToContent: 'Chuyển đến nội dung chính',
       brandHome: 'Phạm Anh Tuấn — về đầu trang',
       brandName: 'Phạm Anh Tuấn',
@@ -312,6 +314,8 @@
 
     en: {
       pageTitle: 'Pham Anh Tuan — Production Planning, Lean & Operations Analytics',
+      metaDescription:
+        'Pham Anh Tuan — Production Planning & Scheduling, Lean/OEE improvement and operations reporting automation (SAP MM/PP, Excel, Power BI).',
       skipToContent: 'Skip to main content',
       brandHome: 'Pham Anh Tuan — back to top',
       brandName: 'Pham Anh Tuan',
@@ -1503,6 +1507,28 @@
     requestAnimationFrame(updateScroll);
   }
 
+  /* Scroll-linked 3D: [data-scroll-3d] elements tip toward the plane as they pass the
+     viewport centre. Sets --scroll-rx (deg) only; the rotation is applied in style.css
+     with the `rotate` property. Skipped under prefers-reduced-motion. */
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateScroll3D(viewport) {
+    const els = document.querySelectorAll('[data-scroll-3d]');
+    if (!els.length) return;
+    els.forEach((el) => {
+      if (reduceMotionQuery.matches) {
+        el.style.setProperty('--scroll-rx', '0deg');
+        return;
+      }
+      const max = parseFloat(el.getAttribute('data-scroll-3d-max')) || 8;
+      const rect = el.getBoundingClientRect();
+      const centre = rect.top + rect.height / 2;
+      // p runs from -1 (element at top edge) to +1 (element at bottom edge); 0 at viewport centre
+      const p = Math.min(1, Math.max(-1, (centre - viewport / 2) / (viewport / 2)));
+      el.style.setProperty('--scroll-rx', `${(p * max).toFixed(2)}deg`);
+    });
+  }
+
   function updateScroll() {
     scrollTicking = false;
 
@@ -1520,6 +1546,7 @@
 
     if (dom.progressBar) dom.progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
     if (dom.header) dom.header.classList.toggle('is-scrolled', y > 8);
+    updateScroll3D(viewport);
     setActiveSection(spy);
   }
 
@@ -1599,10 +1626,23 @@
     });
   }
 
+  /* Keeps <meta> description / Open Graph / Twitter tags in step with the active language */
+  function setMetaContent(attr, key, value) {
+    if (typeof value !== 'string') return;
+    const el = document.querySelector(`meta[${attr}="${key}"]`);
+    if (el) el.setAttribute('content', value);
+  }
+
   function applyStaticTranslations() {
     const dict = I18N[currentLang];
     dom.html.setAttribute('lang', currentLang);
     document.title = dict.pageTitle;
+    setMetaContent('name', 'description', dict.metaDescription);
+    setMetaContent('property', 'og:title', dict.pageTitle);
+    setMetaContent('property', 'og:description', dict.metaDescription);
+    setMetaContent('property', 'og:locale', currentLang === 'en' ? 'en_US' : 'vi_VN');
+    setMetaContent('name', 'twitter:title', dict.pageTitle);
+    setMetaContent('name', 'twitter:description', dict.metaDescription);
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const value = dict[el.getAttribute('data-i18n')];
@@ -1680,7 +1720,7 @@
       const visualMarkup = renderCover(project, { played: !!revealed });
 
       return `
-        <article class="project-card reveal-item${revealed}" data-project-id="${project.id}">
+        <article class="project-card reveal-item${revealed}" data-project-id="${project.id}" data-tilt data-tilt-max="5">
           ${visualMarkup}
           <div class="project-body">
           <div class="project-card-meta">
@@ -2253,6 +2293,51 @@
   /* ========================================================================
      13. Boot & Avatar SVG Fallback
      ======================================================================== */
+  /* ========================================================================
+     3D tilt with glare for [data-tilt] elements.
+     Mouse and pen-free pointers only, skipped under prefers-reduced-motion.
+     Writes --tilt-x / --tilt-y (deg) and --glare-x / --glare-y (%) on the element;
+     the rotation itself is applied in style.css.
+     ======================================================================== */
+  function initTilt() {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!finePointer.matches) return;
+
+    const tiltTargetFrom = (node) =>
+      node && node.nodeType === 1 && node.closest ? node.closest('[data-tilt]') : null;
+
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
+        const el = tiltTargetFrom(event.target);
+        if (!el) return;
+
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+        const max = parseFloat(el.getAttribute('data-tilt-max')) || 6;
+
+        el.style.setProperty('--tilt-x', `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
+        el.style.setProperty('--tilt-y', `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
+        el.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+        el.classList.add('is-tilting');
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerout', (event) => {
+      const el = tiltTargetFrom(event.target);
+      if (!el || (event.relatedTarget && el.contains(event.relatedTarget))) return;
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+    });
+  }
+
   function init() {
     booted = true;
 
@@ -2272,6 +2357,7 @@
     setLanguage(savedLang, { persist: false, initial: true });
     Icons.start();
     LoopGate.init();
+    initTilt();
     updateScroll();
   }
 

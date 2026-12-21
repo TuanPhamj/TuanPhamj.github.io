@@ -1,7 +1,32 @@
 # TuanPhamj.github.io
 
 Bilingual (VI | EN) 2-section portfolio of Phạm Anh Tuấn — Production Planning, Lean & Operations Analytics.
-Static site for GitHub Pages: `index.html`, `style.css`, `script.js`. No build step.
+Static site for GitHub Pages: `index.html`, `style.css`, `style-visuals.css`, `script.js`, `print.css`. No build step.
+
+Styles: `style.css` holds the 2027 editorial design (tokens, header, hero, overview, project cards, modal chrome, responsive). `style-visuals.css` holds the data visuals (SMED, OEE, Gantt, QR flow), project covers, reveal/motion and toast; it is loaded first so page rules win.
+
+## Quality checks (dev only)
+
+- `npm ci` then `npx playwright install chromium` once, then `npm test`.
+- `npm run test:a11y`: axe-core WCAG 2.0/2.1 A + AA on VI and EN (desktop and mobile), SEO metadata, language-toggle sync, robots/sitemap, skip-link, modal keyboard behaviour.
+- `npm run lhci`: Lighthouse CI with budgets in `lighthouserc.json`. Reports go to `.lighthouseci/` (local, not uploaded).
+- `.github/workflows/quality.yml` runs both on every PR and on pushes to `main`. GitHub Pages publishing is unchanged.
+- `node_modules/` is only for these checks; the site does not load anything from it.
+
+## 3D motion
+
+- `[data-tilt]` elements (project cards, KPI tiles, hero block) tilt toward the pointer with a soft glare. `initTilt()` in `script.js` sets `--tilt-x/--tilt-y/--glare-x/--glare-y`; `style.css` applies them.
+- Project cards tip into place on reveal (`rotate: x`), and the detail modal swings in with a 3D entrance.
+- Scroll-linked 3D: elements marked `data-scroll-3d` (the projects title and KPI strip) tip toward the plane as they pass the viewport centre. `updateScroll3D()` in `script.js` writes `--scroll-rx`; `style.css` applies it with `rotate`.
+- Reveal uses the `translate`/`rotate` properties, so `transform` stays free for the tilt.
+- Only for fine pointers (mouse). Touch devices and `prefers-reduced-motion` get flat cards and no 3D entrance.
+
+## Privacy & self-hosted assets
+
+- Fonts (Inter, JetBrains Mono; Latin + Vietnamese subsets, SIL OFL 1.1) are in `assets/fonts/`, loaded by `assets/fonts/fonts.css`. No Google Fonts requests.
+- Lucide icons (ISC, v0.469.0) are in `assets/vendor/lucide/`. No unpkg requests.
+- SEO: canonical URL, Open Graph and Twitter tags, a JSON-LD `Person` block (no phone or email), `robots.txt`, `sitemap.xml`. Title and meta description follow the VI | EN toggle.
+- Print (Ctrl/Cmd+P → Save as PDF) uses `print.css`: no navigation, modal or buttons; all sections shown.
 
 ## Architecture
 
