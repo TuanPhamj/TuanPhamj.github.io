@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Print stylesheet — "Print / Save as PDF" produces a clean, light, full-content
+   version of the portfolio (no chrome, no modal, all sections revealed).
+   Loaded with media="print" from index.html.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+*,
+*::before,
+*::after {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #111827 !important;
+  font-size: 10.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Chrome that has no value on paper */
+.site-header,
+.site-footer,
+.mobile-drawer,
+.modal-root,
+.toast,
+.skip-link,
+.scroll-progress-track,
+.overview-ambient,
+.back-to-top,
+.hero-cta-row,
+.btn,
+.copy-phone-trigger,
+.btn-inline-copy,
+.project-card-actions,
+.project-inspect-link,
+.cert-all,
+.lang-toggle,
+.status-dot,
+.mobile-menu-btn,
+#mobile-menu-btn {
+  display: none !important;
+}
+
+main,
+.section,
+.container {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.section {
+  padding: 8pt 0 !important;
+}
+
+.section + .section,
+#projects {
+  break-before: page;
+  page-break-before: always;
+}
+
+h1,
+h2,
+h3 {
+  color: #0f172a !important;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 22pt;
+}
+
+h2 {
+  font-size: 15pt;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 3pt;
+}
+
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}
+
+/* Cards and bento blocks: flatten to bordered boxes that split cleanly across pages */
+.bento-card,
+.project-card,
+.experience-item,
+.modal-section {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4pt !important;
+  background: #fff !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Project cover images are large; keep them out of the paper version */
+.project-cover,
+.cover-frame,
+.project-media {
+  display: none !important;
+}
+
+/* Keep KPI numbers readable and comparable */
+.kpi-value {
+  font-weight: 700;
+}
+
+/* Show link targets so the printed copy still points to the source */
+a[href^="http"]:not(.btn):not(.cert-item)::after {
+  content: " (" attr(href) ")";
+  font-size: 8pt;
+  color: #475569;
+  word-break: break-all;
+}
+
+a[href^="mailto:"]::after,
+a[href^="tel:"]::after,
+a[href^="#"]::after {
+  content: none !important;
+}
+
+img {
+  max-width: 100% !important;
+  break-inside: avoid;
+}

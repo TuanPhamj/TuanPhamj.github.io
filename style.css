@@ -19,14 +19,14 @@
   --accent-primary: #2563EB;
   --accent-primary-hover: #1D4ED8;
   --accent-sky: #0284C7;
-  --accent-sky-ink: #0369A1;
+  --accent-sky-ink: #075985; /* darkened from #0369A1 for WCAG AA on card surfaces */
   --accent-soft: #DBEAFE;
   --accent-soft-text: #1E40AF;
 
   /* Typography */
   --text-heading: #0F172A;
   --text-body: #334155;
-  --text-muted: #5B6B80;
+  --text-muted: #4B5B70; /* darkened from #5B6B80 for WCAG AA on tinted surfaces */
 
   /* Subtle Elevation */
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(37, 99, 235, 0.05);
@@ -423,6 +423,7 @@ svg.lucide {
 }
 
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -3320,8 +3321,14 @@ svg.lucide {
 
 /* Phones: header shows avatar + language + CV + menu; the name is already the hero title */
 @media (max-width: 480px) {
+  /* Visually hidden (not display:none) so screen readers still get the name */
   .brand-text {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 
   .header-cta {

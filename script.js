@@ -169,6 +169,8 @@
   const I18N = {
     vi: {
       pageTitle: 'Phạm Anh Tuấn — Kế hoạch Sản xuất, Lean & Phân tích Dữ liệu Vận hành',
+      metaDescription:
+        'Phạm Anh Tuấn — Kế hoạch & Điều độ Sản xuất (Production Planning), Cải tiến Lean & OEE, SAP (MM/PP) và Tự động hóa Báo cáo Vận hành.',
       skipToContent: 'Chuyển đến nội dung chính',
       brandHome: 'Phạm Anh Tuấn — về đầu trang',
       brandName: 'Phạm Anh Tuấn',
@@ -312,6 +314,8 @@
 
     en: {
       pageTitle: 'Pham Anh Tuan — Production Planning, Lean & Operations Analytics',
+      metaDescription:
+        'Pham Anh Tuan — Production Planning & Scheduling, Lean/OEE improvement and operations reporting automation (SAP MM/PP, Excel, Power BI).',
       skipToContent: 'Skip to main content',
       brandHome: 'Pham Anh Tuan — back to top',
       brandName: 'Pham Anh Tuan',
@@ -1599,10 +1603,23 @@
     });
   }
 
+  /* Keeps <meta> description / Open Graph / Twitter tags in step with the active language */
+  function setMetaContent(attr, key, value) {
+    if (typeof value !== 'string') return;
+    const el = document.querySelector(`meta[${attr}="${key}"]`);
+    if (el) el.setAttribute('content', value);
+  }
+
   function applyStaticTranslations() {
     const dict = I18N[currentLang];
     dom.html.setAttribute('lang', currentLang);
     document.title = dict.pageTitle;
+    setMetaContent('name', 'description', dict.metaDescription);
+    setMetaContent('property', 'og:title', dict.pageTitle);
+    setMetaContent('property', 'og:description', dict.metaDescription);
+    setMetaContent('property', 'og:locale', currentLang === 'en' ? 'en_US' : 'vi_VN');
+    setMetaContent('name', 'twitter:title', dict.pageTitle);
+    setMetaContent('name', 'twitter:description', dict.metaDescription);
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const value = dict[el.getAttribute('data-i18n')];

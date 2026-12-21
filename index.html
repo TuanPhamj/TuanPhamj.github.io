@@ -6,15 +6,61 @@
   <title>Phạm Anh Tuấn — Kế hoạch Sản xuất, Lean &amp; Phân tích Dữ liệu Vận hành</title>
   <meta
     name="description"
-    content="Phạm Anh Tuấn — Kế hoạch &amp; Điều độ Sản xuất (Production Planning), Cải tiến Lean &amp; OEE, SAP Logon (MM/PP, MB52, COGI) và Tự động hóa Dữ liệu Vận hành."
+    content="Phạm Anh Tuấn — Kế hoạch &amp; Điều độ Sản xuất (Production Planning), Cải tiến Lean &amp; OEE, SAP (MM/PP) và Tự động hóa Báo cáo Vận hành."
   />
   <meta name="theme-color" content="#2563EB" />
-  <meta property="og:title" content="Phạm Anh Tuấn — Production Planning, Lean &amp; Operations Analytics" />
+
+  <!-- Canonical + social sharing (Open Graph / Twitter). script.js keeps title/description in sync with the VI | EN toggle. -->
+  <link rel="canonical" href="https://tuanphamj.github.io/" />
+  <meta property="og:site_name" content="Phạm Anh Tuấn" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tuanphamj.github.io/" />
+  <meta property="og:title" content="Phạm Anh Tuấn — Kế hoạch Sản xuất, Lean & Phân tích Dữ liệu Vận hành" />
   <meta
     property="og:description"
-    content="Hồ sơ năng lực Phạm Anh Tuấn: Thực tập KHSX &amp; SAP ERP tại Xưởng Bút Lông DTM (Thiên Long), đánh giá OEE máy tạo hạt HDPE (Duy Tân Recycling), công cụ Excel điều độ sản xuất và báo cáo đóng gói QR + Form Excel VBA OEE."
+    content="Phạm Anh Tuấn — Kế hoạch & Điều độ Sản xuất (Production Planning), Cải tiến Lean & OEE, SAP (MM/PP) và Tự động hóa Báo cáo Vận hành."
   />
-  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://tuanphamj.github.io/assets/images/avatar.jpg" />
+  <meta property="og:image:alt" content="Ảnh chân dung Phạm Anh Tuấn" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Phạm Anh Tuấn — Kế hoạch Sản xuất, Lean & Phân tích Dữ liệu Vận hành" />
+  <meta
+    name="twitter:description"
+    content="Phạm Anh Tuấn — Kế hoạch & Điều độ Sản xuất (Production Planning), Cải tiến Lean & OEE, SAP (MM/PP) và Tự động hóa Báo cáo Vận hành."
+  />
+  <meta name="twitter:image" content="https://tuanphamj.github.io/assets/images/avatar.jpg" />
+
+  <!-- Structured data: Person (no phone or street address, to limit scraping of personal contact data) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://tuanphamj.github.io/#person",
+      "name": "Phạm Anh Tuấn",
+      "alternateName": "Pham Anh Tuan",
+      "url": "https://tuanphamj.github.io/",
+      "image": "https://tuanphamj.github.io/assets/images/avatar.jpg",
+      "jobTitle": "Production Planning & Lean Operations Analyst (Final-year student)",
+      "description": "Kế hoạch & Điều độ Sản xuất, Lean/OEE và Tự động hóa Báo cáo Vận hành.",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Trường Đại học Bách Khoa TP.HCM (HCMUT)",
+        "alternateName": "HCMUT"
+      },
+      "knowsAbout": [
+        "Production Planning",
+        "Production scheduling",
+        "Lean manufacturing",
+        "OEE",
+        "SAP MM/PP",
+        "Excel VBA",
+        "Power BI"
+      ],
+      "sameAs": ["https://github.com/TuanPhamj"]
+    }
+  </script>
 
   <!-- Remove the no-JS guard before first paint so reveal states never hide content without JS -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -27,27 +73,16 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EFF6FF' stroke='%232563EB' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%232563EB' font-family='Inter,sans-serif' font-weight='800' font-size='22'%3EPAT%3C/text%3E%3C/svg%3E"
   />
 
-  <!-- Google Fonts: Inter & JetBrains Mono (non-blocking) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-    media="print"
-    onload="this.media='all'"
-  />
-  <noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </noscript>
+  <!-- Fonts: Inter & JetBrains Mono, self-hosted (Latin + Vietnamese subsets, OFL 1.1).
+       No third-party font requests, so visitors' IPs are not sent to Google. -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="print.css" media="print" />
 
-  <!-- Lucide icons (CDN). script.js falls back to an inline SVG icon set if offline or blocked. -->
+  <!-- Lucide icons (ISC, v0.469.0), vendored locally. script.js falls back to an inline SVG icon set if blocked. -->
   <script
-    src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"
+    src="assets/vendor/lucide/lucide.min.js"
     async
     onload="window.__lucideState='ready'; window.__onLucideReady && window.__onLucideReady();"
     onerror="window.__lucideState='error'; window.__onLucideError && window.__onLucideError();"
@@ -66,7 +101,7 @@
 
     <div class="container header-inner">
       <!-- Left: Name + Role Subtitle -->
-      <a href="#top" class="brand" data-i18n-attr="aria-label:brandHome" aria-label="Phạm Anh Tuấn — về đầu trang">
+      <a href="#top" class="brand">
         <img
           src="assets/images/avatar.jpg"
           alt=""

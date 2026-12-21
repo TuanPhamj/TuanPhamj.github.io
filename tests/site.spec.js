@@ -1,0 +1,77 @@
+// Quality gates for the static portfolio: accessibility (axe, WCAG 2.0/2.1 A + AA),
+// SEO metadata (canonical, Open Graph, JSON-LD, robots/sitemap) and keyboard basics.
+const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
+
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+async function openPage(page, lang) {
+  await page.addInitScript((l) => localStorage.setItem('pat_portfolio_lang', l), lang);
+  await page.goto('/index.html', { waitUntil: 'load' });
+  // Reveal animations are disabled by reducedMotion; mark items visible for a full-page scan.
+  await page.evaluate(() =>
+    document
+      .querySelectorAll('.reveal-item, [data-reveal-group] *')
+      .forEach((el) => el.classList.add('is-visible', 'is-revealed'))
+  );
+}
+
+for (const lang of ['vi', 'en']) {
+  test(`axe: no WCAG 2.1 AA violations (${lang})`, async ({ page }) => {
+    await openPage(page, lang);
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+    const summary = results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`);
+    expect(summary, 'axe violations').toEqual([]);
+  });
+}
+
+test('SEO metadata is present and well-formed', async ({ page }) => {
+  await openPage(page, 'vi');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://tuanphamj.github.io/');
+  const desc = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(desc.length).toBeGreaterThanOrEqual(50);
+  expect(desc.length).toBeLessThanOrEqual(160);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /avatar\.jpg$/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+
+  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+  const data = JSON.parse(jsonLd);
+  expect(data['@type']).toBe('Person');
+  expect(data.name).toBe('Phạm Anh Tuấn');
+  expect(JSON.stringify(data)).not.toMatch(/\+84|972\s?693/); // no phone number in structured data
+});
+
+test('language toggle keeps meta description and og:locale in sync', async ({ page }) => {
+  await openPage(page, 'vi');
+  await page.locator('#lang-btn-en').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Pham Anh Tuan/);
+});
+
+test('robots.txt and sitemap.xml are served', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain('Sitemap: https://tuanphamj.github.io/sitemap.xml');
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain('<loc>https://tuanphamj.github.io/</loc>');
+});
+
+test('skip link is the first focusable element and reaches main content', async ({ page }) => {
+  await openPage(page, 'vi');
+  await page.keyboard.press('Tab');
+  const skip = page.locator('.skip-link');
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main-content$/);
+});
+
+test('project modal opens and closes with Escape', async ({ page }) => {
+  await openPage(page, 'vi');
+  await page.locator('.project-open').first().click();
+  const modal = page.locator('#project-modal');
+  await expect(modal).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
+});

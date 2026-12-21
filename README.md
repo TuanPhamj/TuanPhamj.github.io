@@ -1,7 +1,22 @@
 # TuanPhamj.github.io
 
 Bilingual (VI | EN) 2-section portfolio of Phạm Anh Tuấn — Production Planning, Lean & Operations Analytics.
-Static site for GitHub Pages: `index.html`, `style.css`, `script.js`. No build step.
+Static site for GitHub Pages: `index.html`, `style.css`, `script.js`, `print.css`. No build step.
+
+## Quality checks (dev only)
+
+- `npm ci` then `npx playwright install chromium` once, then `npm test`.
+- `npm run test:a11y`: axe-core WCAG 2.0/2.1 A + AA on VI and EN (desktop and mobile), SEO metadata, language-toggle sync, robots/sitemap, skip-link, modal keyboard behaviour.
+- `npm run lhci`: Lighthouse CI with budgets in `lighthouserc.json`. Reports go to `.lighthouseci/` (local, not uploaded).
+- `.github/workflows/quality.yml` runs both on every PR and on pushes to `main`. GitHub Pages publishing is unchanged.
+- `node_modules/` is only for these checks; the site does not load anything from it.
+
+## Privacy & self-hosted assets
+
+- Fonts (Inter, JetBrains Mono; Latin + Vietnamese subsets, SIL OFL 1.1) are in `assets/fonts/`, loaded by `assets/fonts/fonts.css`. No Google Fonts requests.
+- Lucide icons (ISC, v0.469.0) are in `assets/vendor/lucide/`. No unpkg requests.
+- SEO: canonical URL, Open Graph and Twitter tags, a JSON-LD `Person` block (no phone or email), `robots.txt`, `sitemap.xml`. Title and meta description follow the VI | EN toggle.
+- Print (Ctrl/Cmd+P → Save as PDF) uses `print.css`: no navigation, modal or buttons; all sections shown.
 
 ## Architecture
 
