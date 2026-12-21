@@ -1039,13 +1039,14 @@ button {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   transition:
-    transform var(--dur-base) var(--ease-out),
+    transform 420ms var(--ease-out),
+    translate var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out);
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  translate: 0 -3px;
   border-color: var(--border-strong);
   box-shadow: var(--shadow-card-hover);
 }
@@ -1594,6 +1595,77 @@ button {
   font-weight: 650;
 }
 
+/* ---------- 9b. 3D motion ----------
+   [data-tilt] elements rotate toward the pointer. JS (initTilt in script.js) sets
+   --tilt-x / --tilt-y / --glare-x / --glare-y; with no pointer or reduced motion
+   those stay at 0, so the element sits flat. */
+.projects-grid {
+  perspective: 1400px;
+}
+
+.hero-stage,
+.kpi-item {
+  transform-origin: center;
+}
+
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 520ms var(--ease-out);
+  will-change: transform;
+}
+
+[data-tilt].is-tilting {
+  transition-duration: 120ms;
+}
+
+/* Glare: a soft light that follows the pointer across a project card */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  mix-blend-mode: soft-light;
+}
+
+.project-card.is-tilting::after {
+  opacity: 1;
+}
+
+/* KPI tiles: a hairline highlight so the tilt reads as a surface */
+.kpi-item {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+
+.kpi-item.is-tilting {
+  box-shadow: 0 18px 30px -22px rgba(19, 22, 30, 0.35);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Modal entrance: the dialog swings in from slightly below the plane */
+@keyframes modalIn3d {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(9deg) translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.modal-root:not([hidden]) .modal-dialog {
+  animation: modalIn3d 520ms var(--ease-out) both;
+}
+
 /* ---------- 10. Responsive ---------- */
 @media (max-width: 1100px) {
   .main-nav .nav-link {
@@ -1699,6 +1771,16 @@ button {
     transition-duration: 0.001ms !important;
   }
   .project-card:hover {
-    transform: none;
+    translate: none;
+  }
+  /* No pointer tilt, no 3D entrance, no 3D modal swing */
+  [data-tilt] {
+    transform: none !important;
+  }
+  .js .projects-grid .reveal-item:not(.is-visible) {
+    rotate: none;
+  }
+  .modal-root:not([hidden]) .modal-dialog {
+    animation: none;
   }
 }

@@ -163,8 +163,10 @@ svg.lucide {
    Scroll Reveal (Progressive Enhancement)
    ========================================================================== */
 
+/* Reveal uses the individual `translate` and `rotate` properties, not `transform`,
+   so the pointer tilt (style.css, [data-tilt]) can own `transform` without conflict. */
 .js .reveal-item {
-  transition-property: opacity, transform;
+  transition-property: opacity, translate, rotate;
   transition-duration: var(--dur-reveal);
   transition-timing-function: var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
@@ -172,8 +174,13 @@ svg.lucide {
 
 .js .reveal-item:not(.is-visible) {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  will-change: opacity, transform;
+  translate: 0 16px;
+  will-change: opacity, translate;
+}
+
+/* 3D entrance for project cards: they tip forward into place as they reveal */
+.js .projects-grid .reveal-item:not(.is-visible) {
+  rotate: x 12deg;
 }
 
 .js .reveal-item.reveal-done {

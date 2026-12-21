@@ -75,3 +75,31 @@ test('project modal opens and closes with Escape', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(modal).toBeHidden();
 });
+
+test.describe('3D tilt (pointer devices, motion allowed)', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('project card tilts toward the pointer and returns flat on leave', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'pointer tilt is only enabled for fine pointers');
+    await openPage(page, 'vi');
+    const card = page.locator('.project-card').first();
+    await card.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(400);
+    const box = await card.boundingBox();
+    // Upper-left quarter of the card: expect tilt x > 0 (top tips away) and tilt y < 0 (left side turns back)
+    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.3);
+    await page.mouse.move(box.x + box.width * 0.22, box.y + box.height * 0.32);
+    await expect(card).toHaveClass(/is-tilting/);
+    const tiltX = parseFloat(await card.evaluate((el) => el.style.getPropertyValue('--tilt-x')));
+    const tiltY = parseFloat(await card.evaluate((el) => el.style.getPropertyValue('--tilt-y')));
+    expect(tiltX).toBeGreaterThan(0);
+    expect(tiltY).toBeLessThan(0);
+    expect(await card.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none');
+
+    await page.mouse.move(0, 0);
+    await expect(card).not.toHaveClass(/is-tilting/);
+    // At rest the transform is perspective-only (rotation 0deg), so check the tilt variables instead
+    expect(await card.evaluate((el) => el.style.getPropertyValue('--tilt-x'))).toBe('0deg');
+    expect(await card.evaluate((el) => el.style.getPropertyValue('--tilt-y'))).toBe('0deg');
+  });
+});

@@ -13,6 +13,13 @@ Styles: `style.css` holds the 2027 editorial design (tokens, header, hero, overv
 - `.github/workflows/quality.yml` runs both on every PR and on pushes to `main`. GitHub Pages publishing is unchanged.
 - `node_modules/` is only for these checks; the site does not load anything from it.
 
+## 3D motion
+
+- `[data-tilt]` elements (project cards, KPI tiles, hero block) tilt toward the pointer with a soft glare. `initTilt()` in `script.js` sets `--tilt-x/--tilt-y/--glare-x/--glare-y`; `style.css` applies them.
+- Project cards tip into place on reveal (`rotate: x`), and the detail modal swings in with a 3D entrance.
+- Reveal uses the `translate`/`rotate` properties, so `transform` stays free for the tilt.
+- Only for fine pointers (mouse). Touch devices and `prefers-reduced-motion` get flat cards and no 3D entrance.
+
 ## Privacy & self-hosted assets
 
 - Fonts (Inter, JetBrains Mono; Latin + Vietnamese subsets, SIL OFL 1.1) are in `assets/fonts/`, loaded by `assets/fonts/fonts.css`. No Google Fonts requests.
