@@ -40,6 +40,9 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+  /* Smallest text allowed anywhere, 11.2px (see DESIGN.md) */
+  --text-min: 0.7rem;
+
   /* Shape */
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -345,7 +348,7 @@ button {
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--text-min);
   color: var(--text-muted);
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -455,6 +458,7 @@ button {
 
 .mobile-menu-btn {
   display: none;
+  flex-direction: column;
   width: 40px;
   height: 40px;
   align-items: center;
@@ -631,7 +635,14 @@ button {
 }
 
 .kpi-item {
+  display: flex;
+  flex-direction: column;
   padding: 22px 20px 0 0;
+}
+
+/* Number first, so all four align however many lines the labels take */
+.kpi-item .kpi-value {
+  order: -1;
 }
 
 .kpi-item + .kpi-item {
@@ -1585,7 +1596,7 @@ button {
 .modal-nav-kicker {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-min);
   color: var(--text-muted);
 }
 
@@ -1603,9 +1614,10 @@ button {
   perspective: 1400px;
 }
 
-/* Scroll-linked tilt: --scroll-rx is written by updateScroll3D() in script.js */
+/* Scroll-linked tilt: --scroll-rx is written by updateScroll3D() in script.js.
+   `perspective` only affects children, so it goes on the parent of each tilted element. */
 .section-header,
-.kpi-strip {
+:has(> .kpi-strip) {
   perspective: 900px;
 }
 
@@ -1653,7 +1665,6 @@ button {
 /* KPI tiles: a hairline highlight so the tilt reads as a surface */
 .kpi-item {
   position: relative;
-  border-radius: var(--radius-sm);
 }
 
 .kpi-item.is-tilting {
@@ -1766,6 +1777,25 @@ button {
   }
   .modal-title {
     font-size: 1.5rem;
+  }
+}
+
+/* Touch: controls without an enlarged ::after hit area (style-visuals.css) get 44px here */
+@media (pointer: coarse), (max-width: 720px) {
+  .mobile-menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .lang-btn {
+    min-width: 44px;
+  }
+  .brand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .cert-all,
+  .back-to-top {
+    min-height: 44px;
   }
 }
 
