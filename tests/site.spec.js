@@ -118,3 +118,54 @@ test.describe('scroll-linked 3D (motion allowed)', () => {
     await expect.poll(async () => Math.abs(await readRx())).toBeLessThan(2);
   });
 });
+
+test.describe('design rules (DESIGN.md)', () => {
+  // Rendered text below 11px, ignoring visually hidden elements
+  const tinyText = (page) =>
+    page.evaluate(() => {
+      const found = new Set();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const el = walker.currentNode.parentElement;
+        const box = el.getBoundingClientRect();
+        if (!walker.currentNode.data.trim() || box.width <= 1 || box.height <= 1) continue;
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        if (size < 11) found.add(`${el.className || el.tagName}: ${size}px`);
+      }
+      return [...found];
+    });
+
+  test('no text is smaller than 11px, on the page or in any project modal', async ({ page }) => {
+    await openPage(page, 'vi');
+    expect(await tinyText(page)).toEqual([]);
+    const buttons = page.locator('.project-open');
+    for (let i = 0; i < (await buttons.count()); i += 1) {
+      await buttons.nth(i).click();
+      await expect(page.locator('#project-modal')).toBeVisible();
+      expect(await tinyText(page), `modal ${i + 1}`).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#project-modal')).toBeHidden();
+    }
+  });
+
+  test('touch controls are at least 44px', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'touch sizes apply to coarse pointers');
+    await openPage(page, 'vi');
+    for (const selector of ['.brand', '.mobile-menu-btn', '.cert-all', '.back-to-top']) {
+      const box = await page.locator(selector).first().boundingBox();
+      expect(box.width, `${selector} width`).toBeGreaterThanOrEqual(44);
+      expect(box.height, `${selector} height`).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  for (const width of [320, 390, 768, 1280]) {
+    test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await openPage(page, 'en');
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+});

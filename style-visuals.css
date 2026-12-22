@@ -231,7 +231,7 @@ svg.lucide {
   inset: 0;
   border-radius: inherit;
   background-color: var(--status-live);
-  animation: livePulse 2.4s var(--ease-out) infinite;
+  animation: livePulse 2.4s var(--ease-out) 2; /* stops within 5s (WCAG 2.2.2) */
 }
 
 .status-pill.is-paused .status-dot::after,
@@ -343,7 +343,7 @@ svg.lucide {
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, var(--surface-subtle) 0%, var(--bg-alt) 100%);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-min);
   line-height: 1.35;
   color: var(--text-muted);
   overflow: hidden;
@@ -633,7 +633,7 @@ svg.lucide {
 }
 
 .oee-ring-label {
-  font-size: 0.6rem;
+  font-size: var(--text-min);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--accent-soft-text);
@@ -764,7 +764,7 @@ svg.lucide {
   justify-content: center;
   border-radius: 4px;
   color: #FFFFFF;
-  font-size: 0.6rem;
+  font-size: var(--text-min);
   font-weight: 800;
   transform-origin: left center;
   transition:
@@ -855,7 +855,7 @@ svg.lucide {
 
 .qr-label {
   max-width: 96px;
-  font-size: 0.64rem;
+  font-size: var(--text-min);
   font-weight: 700;
   color: var(--text-body);
   text-align: center;
@@ -1019,7 +1019,7 @@ svg.lucide {
   margin: 0 -8px;
   padding: 3px 8px;
   background-color: #1E3A5F;
-  font-size: 0.56rem;
+  font-size: var(--text-min);
   font-weight: 800;
   letter-spacing: 0.06em;
   color: #FFFFFF;
@@ -1113,7 +1113,7 @@ svg.lucide {
   .viz,
   .viz.viz--lg {
     padding: 14px;
-    font-size: 0.66rem;
+    font-size: var(--text-min);
   }
 
   .viz.viz-oee {
@@ -1154,7 +1154,7 @@ svg.lucide {
 
   .viz .qr-label {
     max-width: 74px;
-    font-size: 0.62rem;
+    font-size: var(--text-min);
   }
 }
 
@@ -1201,7 +1201,7 @@ svg.lucide {
   max-width: 100%;
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-min);
   font-weight: 600;
   color: #F1F5F9;
   white-space: nowrap;
@@ -1265,7 +1265,7 @@ svg.lucide {
   background-color: rgba(15, 23, 42, 0.74);
   color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--text-min);
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -1293,7 +1293,7 @@ svg.lucide {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
   color: var(--text-heading);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: var(--text-min);
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -1312,7 +1312,7 @@ svg.lucide {
   inset: 0;
   border-radius: inherit;
   background-color: var(--status-live);
-  animation: livePulse 2.4s var(--ease-out) 3;
+  animation: livePulse 2.4s var(--ease-out) 2;
 }
 
 .cover-kpi {
@@ -1768,7 +1768,7 @@ svg.lucide {
   background-color: rgba(15, 23, 42, 0.74);
   color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--text-min);
   font-weight: 800;
   letter-spacing: 0.06em;
   pointer-events: none;
@@ -1858,11 +1858,6 @@ svg.lucide {
 
   .footer-links a::after {
     inset: -11px -4px;
-  }
-
-  .mobile-menu-btn {
-    width: 44px;
-    height: 44px;
   }
 }
 
