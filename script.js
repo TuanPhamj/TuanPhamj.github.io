@@ -235,6 +235,7 @@
       certLabel: 'Chứng chỉ',
       leadLabel: 'Hoạt động CLB',
       certOpenDrive: '(mở chứng chỉ trên Google Drive)',
+      certOpenImage: '(mở ảnh chứng chỉ)',
       certViewAll: 'Xem tất cả chứng chỉ trên Google Drive',
       leadValue:
         '<p class="club-role"><strong>Chủ nhiệm CLB E-Marketing Action (EMA HCMUT)</strong> — điều phối vận hành, chiến lược nội dung và hệ thống quản lý đối tác B2B.</p><ul class="club-points"><li>Dự án UGC cho đối tác <strong>L’Oréal Việt Nam</strong>: điều phối thành viên CLB sản xuất <strong>70+ video TikTok</strong>.</li><li>Chiến dịch marketing <strong>“Tết Nguyên Đán”</strong> trên nền tảng BKA dành cho cựu sinh viên HCMUT: <strong>400+ người tham gia</strong>, <strong>2.000+ người dùng mới</strong> và <strong>1.000 người dùng hoạt động hằng ngày</strong>.</li></ul>',
@@ -381,6 +382,7 @@
       certLabel: 'Certificates',
       leadLabel: 'Club Activities',
       certOpenDrive: '(open certificate on Google Drive)',
+      certOpenImage: '(open certificate image)',
       certViewAll: 'View all certificates on Google Drive',
       leadValue:
         '<p class="club-role"><strong>President, E-Marketing Action Club (EMA HCMUT)</strong> — led club operations, content strategy and B2B partnership workflows.</p><ul class="club-points"><li>UGC project for partner <strong>L’Oréal Vietnam</strong>: coordinated club members to produce <strong>70+ TikTok videos</strong>.</li><li><strong>Lunar New Year (Tết)</strong> marketing campaign on the BKA platform for HCMUT alumni: <strong>400+ participants</strong>, <strong>2,000+ new users</strong> and <strong>1,000 daily active users</strong>.</li></ul>',
