@@ -193,7 +193,7 @@
       btnRequestCvShort: 'Nhận CV',
       cvRequestTitle: 'Gửi email để nhận CV',
       heroValue:
-        'Sinh viên năm cuối ngành Quản trị Kinh doanh (Khoa Quản lý Công nghiệp – ĐH Bách khoa TP.HCM) với kinh nghiệm qua 2 kỳ thực tập nhà máy tại Tập đoàn Thiên Long và Duy Tân Recycling. Có kỹ năng thực tế trong việc lập lịch sản xuất, đối soát tồn kho trên <strong>SAP (MM/PP)</strong> cho 217 mã màu và phân tích nguyên nhân dừng máy. Có khả năng dựng các công cụ số hóa dữ liệu tại xưởng bằng <strong>Excel VBA</strong>, <strong>Power BI</strong> và <strong>hệ thống báo cáo QR qua Google Sheets</strong> để theo dõi tiến độ lệnh và hiệu suất thiết bị theo thời gian thực.',
+        'Sinh viên năm cuối ngành Quản trị Kinh doanh (Khoa Quản lý Công nghiệp – ĐH Bách khoa TP.HCM) với kinh nghiệm qua 2 kỳ thực tập nhà máy tại Tập đoàn Thiên Long và Duy Tân Recycling. Có kỹ năng thực tế trong việc lập lịch sản xuất, đối soát tồn kho trên <strong>SAP (MM/PP)</strong> cho 217 mã màu và phân tích nguyên nhân dừng máy. Có khả năng dựng các công cụ số hóa dữ liệu tại xưởng bằng <strong>Excel VBA</strong>, <strong>Power BI</strong> và <strong>hệ thống báo cáo QR qua Google Sheets</strong> để theo dõi sản lượng cuối ca và thời gian dừng máy.',
       quickZaloAria: 'Nhắn Zalo (+84) 972 693 749',
       quickZaloTitle: 'Zalo: (+84) 972 693 749',
       cvRequestSubject: 'Yêu cầu CV — Phạm Anh Tuấn',
@@ -202,7 +202,7 @@
       heroName: 'Phạm Anh Tuấn',
       kpi1Label: 'OEE đo được · máy tạo hạt HDPE',
       kpi1Value: '≈40,7%',
-      kpi2Label: 'Mã màu đồng bộ BOM/Routing trên SAP',
+      kpi2Label: 'Mã màu trong phạm vi hỗ trợ đối soát BOM/Routing',
       kpi2Value: '217',
       kpi3Label: 'Lỗi 5S đã khắc phục · đợt đánh giá 18–20/11',
       kpi3Value: '10/10',
@@ -289,10 +289,11 @@
         'OEE máy tạo hạt HDPE xưởng F2: Sẵn sàng 79,78%, Hiệu suất 60%, Chất lượng 85%, OEE khoảng 40,7% so với chuẩn thế giới 85%.',
       vizOeeSource: 'Nguồn: Báo cáo thực tập “Đánh giá chỉ số OEE của máy tạo hạt” – DUYTAN Recycling, xưởng F2 (08/2025).',
 
+      vizGanttMachines: 'máy song song',
       vizGanttLot: 'Lô sản xuất',
       vizGanttChange: 'Đổi mã (SMED)',
       vizGanttAria:
-        'Biểu đồ Gantt mô phỏng lịch chạy song song 3 máy cho 217 SKU: các lô được san đều theo Heijunka, xen giữa là khoảng đổi mã SMED.',
+        'Biểu đồ Gantt mô phỏng lịch chạy song song 3 máy: các lô được san đều theo Heijunka, xen giữa là khoảng đổi mã SMED.',
       vizGanttSource: 'Mô phỏng minh họa — tham số nhà máy và dữ liệu vận hành đã được ẩn danh hoàn toàn theo NDA.',
 
       vizQrScan: 'QR cuối ca / Form VBA',
@@ -338,7 +339,7 @@
       btnRequestCvShort: 'Request CV',
       cvRequestTitle: 'Email me to receive my CV',
       heroValue:
-        'Final-year Business Administration student (School of Industrial Management – HCMUT) with hands-on experience from two plant internships at Thien Long Group and Duy Tan Recycling. Practical skills in production scheduling, inventory reconciliation on <strong>SAP (MM/PP)</strong> for 217 color SKUs, and machine downtime root-cause analysis. Able to build shop-floor data digitization tools using <strong>Excel VBA</strong>, <strong>Power BI</strong>, and <strong>QR-to-Google-Sheets reporting</strong> to track work-order progress and equipment efficiency in real time.',
+        'Final-year Business Administration student (School of Industrial Management – HCMUT) with hands-on experience from two plant internships at Thien Long Group and Duy Tan Recycling. Practical skills in production scheduling, inventory reconciliation on <strong>SAP (MM/PP)</strong> for 217 color SKUs, and machine downtime root-cause analysis. Able to build shop-floor data digitization tools using <strong>Excel VBA</strong>, <strong>Power BI</strong>, and <strong>QR-to-Google-Sheets reporting</strong> to track end-of-shift output and machine downtime.',
       quickZaloAria: 'Message on Zalo (+84) 972 693 749',
       quickZaloTitle: 'Zalo: (+84) 972 693 749',
       cvRequestSubject: 'CV Request — Pham Anh Tuan',
@@ -347,14 +348,14 @@
       heroName: 'Pham Anh Tuan',
       kpi1Label: 'Measured OEE · HDPE pelletizing line',
       kpi1Value: '≈40.7%',
-      kpi2Label: 'Color SKUs aligned in SAP BOM/Routing',
+      kpi2Label: 'Color SKUs in my BOM/Routing support scope',
       kpi2Value: '217',
       kpi3Label: '5S findings fixed · Nov 18–20 audit',
       kpi3Value: '10/10',
       kpi4Label: 'TikTok videos coordinated · L’Oréal VN project',
       kpi4Value: '70+',
       heroTagline:
-        'Production Planning & Scheduling · Lean/OEE & Operations Reporting Automation',
+        'Production Planning & Scheduling · Lean/OEE Improvement Support & Reporting Automation',
       heroStatus: 'Available for Full-Time Roles · HCMC · Dong Nai · Binh Duong',
       expBlockTitle: 'SHOP-FLOOR EXPERIENCE',
       exp1Org: 'Thien Long Group – Long Thanh Plant',
@@ -435,10 +436,11 @@
         'OEE of the HDPE pelletizing machine in workshop F2: Availability 79.78%, Performance 60%, Quality 85%, OEE about 40.7% versus the 85% world-class benchmark.',
       vizOeeSource: 'Source: internship report “OEE Evaluation of the Pelletizing Machine” – DUYTAN Recycling, workshop F2 (08/2025).',
 
+      vizGanttMachines: 'parallel machines',
       vizGanttLot: 'Production lot',
       vizGanttChange: 'Changeover (SMED)',
       vizGanttAria:
-        'Simulated Gantt chart of a 3-machine parallel schedule for 217 SKUs: lots leveled with Heijunka, separated by SMED changeover gaps.',
+        'Simulated Gantt chart of a 3-machine parallel schedule: lots leveled with Heijunka, separated by SMED changeover gaps.',
       vizGanttSource: 'Illustrative simulation — factory parameters and operational data fully NDA-sanitized.',
 
       vizQrScan: 'Shift QR / VBA Form',
@@ -545,14 +547,14 @@
       ],
       vi: {
         orgShort: 'Tập đoàn Thiên Long · Nhà máy Long Thành',
-        title: 'Tối ưu hóa Vận hành, Chuẩn hóa SAP ERP & Cải tiến SMED/5S tại Xưởng Bút Lông DTM',
-        highlightBadge: 'Xử lý lỗi tồn kho COGI trong kỳ · Đồng bộ BOM/Routing 217 SKU (mục tiêu 4M SP/tháng)',
+        title: 'Hỗ trợ Dữ liệu SAP & Cải tiến SMED/5S tại Xưởng Bút Lông DTM',
+        highlightBadge: 'Xử lý lỗi tồn kho COGI trong kỳ · Hỗ trợ đồng bộ BOM/Routing (phạm vi 217 mã màu)',
         summary:
           'Hỗ trợ đồng bộ định mức BOM/Routing và xử lý lỗi treo tồn kho backflush (COGI) trên SAP cho 217 mã Bút Lông 2 đầu. Khắc phục 10/10 điểm chưa đạt đợt đánh giá 5S (18–20/11) và xây dựng đề xuất SMED đổi màu với mục tiêu giảm dừng máy từ ≈16,5 phút xuống ≤10 phút.',
         timeframeContext:
           '05/2026 – 11/2026 | Thực tập sinh Kế hoạch & Điều độ sản xuất (KHSX) tại Nhà máy Long Thành, Tập đoàn Thiên Long (KCN Long Thành, Đồng Nai).',
         objective:
-          'Hỗ trợ đồng bộ định mức BOM/Routing, đối soát và xử lý lỗi treo tồn kho khi trừ kho tự động (COGI), kiểm soát luồng bán thành phẩm (BTP) từ ép nhựa đến thành phẩm cho dòng Bút Lông 2 đầu (217 mã màu, mục tiêu sản lượng 4.000.000 sản phẩm/tháng), đồng thời nghiên cứu giảm thời gian đổi màu mực bằng SMED.',
+          'Hỗ trợ đồng bộ định mức BOM/Routing, đối soát và xử lý lỗi treo tồn kho khi trừ kho tự động (COGI), kiểm soát luồng bán thành phẩm (BTP) từ ép nhựa đến thành phẩm cho dòng Bút Lông 2 đầu (217 mã màu), đồng thời nghiên cứu giảm thời gian đổi màu mực bằng SMED.',
         deliverables: [
           'Bộ quy trình chuẩn SOP cho máy in tẩy và vận hành chuyền Bút Lông.',
           'Quy trình đối soát tồn kho cuối kỳ (cut-off) trên SAP MB52/COGI.',
@@ -560,21 +562,21 @@
         ],
         results: [
           'Đối soát và xử lý các lỗi treo tồn kho COGI phát sinh trong kỳ thực tập tại Xưởng Bút Lông.',
-          'Chuẩn hóa đồng bộ dữ liệu định mức BOM/Routing từ phôi nhựa đến thành phẩm cho 217 mã màu.',
+          'Hỗ trợ đồng bộ dữ liệu định mức BOM/Routing từ phôi nhựa đến thành phẩm cho 217 mã màu.',
           'Hoàn thành khắc phục 10/10 điểm chưa đạt trong đợt đánh giá 5S ngày 18–20/11/2026.',
           'Hoàn thiện đề xuất quy trình đổi màu SMED: mục tiêu giảm thời gian dừng máy từ ≈16,5 phút xuống ≤10 phút (giảm từ 11 còn 9 thao tác dừng máy).'
         ]
       },
       en: {
         orgShort: 'Thien Long Group · Long Thanh Plant',
-        title: 'Operations Optimization, SAP ERP Standardization & SMED/5S Improvement at DTM Marker Workshop',
-        highlightBadge: 'Resolved COGI Errors · Aligned 217-SKU BOM/Routing (4M units/mo target)',
+        title: 'SAP Data Support & SMED/5S Improvement at DTM Marker Workshop',
+        highlightBadge: 'Resolved COGI Errors · Supported BOM/Routing Alignment (217-SKU scope)',
         summary:
           'Supported BOM/Routing alignment and resolved SAP backflush posting errors (COGI) across 217 Dual Tip Marker SKUs. Closed 10/10 findings in the Nov 18–20 5S audit and drafted an SMED color-changeover proposal targeting a downtime cut from ≈16.5 to ≤10 minutes.',
         timeframeContext:
           '05/2026 – 11/2026 | Production Planning & Scheduling Intern at Long Thanh Plant, Thien Long Group (Long Thanh IP, Dong Nai).',
         objective:
-          'Support BOM/Routing master-data alignment, reconcile backflush inventory posting errors (COGI), monitor semi-finished goods (WIP) flow from injection molding to finished goods for Dual Tip Markers (217 color SKUs, 4,000,000 units/month target), and study ink-color changeover reduction via SMED.',
+          'Support BOM/Routing master-data alignment, reconcile backflush inventory posting errors (COGI), monitor semi-finished goods (WIP) flow from injection molding to finished goods for Dual Tip Markers (217 color SKUs), and study ink-color changeover reduction via SMED.',
         deliverables: [
           'Standard Operating Procedures (SOPs) for pad/barrel printing and marker assembly lines.',
           'SAP MB52/COGI cut-off inventory reconciliation workflow.',
@@ -582,7 +584,7 @@
         ],
         results: [
           'Reconciled and resolved COGI backflush inventory errors raised during the internship at the Marker Workshop.',
-          'Standardized end-to-end BOM/Routing data from molded blanks to finished goods across 217 color SKUs.',
+          'Helped align end-to-end BOM/Routing data from molded blanks to finished goods across 217 color SKUs.',
           'Fixed and closed 10/10 findings from the Nov 18–20, 2026 shop-floor 5S audit.',
           'Delivered an SMED ink-color changeover proposal targeting downtime reduction from ≈16.5 to ≤10 minutes (cutting stopped-machine steps from 11 to 9).'
         ]
@@ -666,7 +668,7 @@
         title: 'Overall Equipment Effectiveness (OEE) Evaluation & Root-Cause Analysis for HDPE Pelletizing Line',
         highlightBadge: 'Measured Baseline OEE ≈40.7% (A 79.8% · P 60% · Q 85%) · Mixing-Tank Improvement Proposal',
         summary:
-          'Measured baseline OEE on HDPE recycled-plastic pelletizing lines in workshop F2 at ≈40.7% (A 79.8% · P 60% · Q 85%), using 5 Whys to trace Performance (60%) as the main loss pillar. Delivered a mixing-tank improvement proposal and printed on-site 5S/safety boards.',
+          'Measured baseline OEE on HDPE recycled-plastic pelletizing lines in workshop F2 at ≈40.7% (A 79.8% · P 60% · Q 85%), using 5 Whys to investigate why Performance (60%) was low. Delivered a mixing-tank improvement proposal and printed on-site 5S/safety boards.',
         timeframeContext:
           '06/2025 – 08/2025 | Production Department Intern at Duy Tan Recycling Plant (DUYTAN Recycling).',
         objective:
@@ -695,7 +697,7 @@
         small: 'assets/images/projects/prj-03-cover-640.webp?v=20261123',
         width: 1200,
         height: 675,
-        kpi: { to: 217, suffix: ' SKU', vi: 'Excel điều độ · 3 máy song song', en: 'Excel scheduling · 3 parallel machines' },
+        kpi: { to: 12, suffix: ' SKU', vi: 'dữ liệu mẫu · 3 máy song song', en: 'sample data · 3 parallel machines' },
         vi: { label: 'Công cụ Excel điều độ sản xuất', alt: 'Công cụ Excel điều độ sản xuất: biểu đồ Gantt theo ca 3 máy song song đã ẩn danh 100% theo NDA' },
         en: { label: 'Excel Production Scheduling Tool', alt: 'Excel production scheduling tool: 100% NDA-sanitized 3-machine shift Gantt chart' }
       },
@@ -1187,7 +1189,7 @@
 
     return `
       <div class="gantt-head">
-        <span class="gantt-sku">${countSpan(217, { dur: 400 })} SKU</span>
+        <span class="gantt-sku">${countSpan(3, { dur: 400 })} ${escapeHtml(t('vizGanttMachines'))}</span>
         <span class="viz-legend">
           <span class="legend-item"><i class="legend-swatch is-lot"></i>${escapeHtml(t('vizGanttLot'))}</span>
           <span class="legend-item"><i class="legend-swatch is-change"></i>${escapeHtml(t('vizGanttChange'))}</span>
