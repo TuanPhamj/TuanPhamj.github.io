@@ -1,6 +1,6 @@
 # TuanPhamj.github.io
 
-Bilingual (VI | EN) 2-section portfolio of Phạm Anh Tuấn — Production Planning, Lean & Operations Analytics.
+Bilingual (VI | EN) single-page portfolio of Phạm Anh Tuấn — Production Planning, Lean & Operations Analytics.
 Static site for GitHub Pages: `index.html`, `style.css`, `style-visuals.css`, `script.js`, `print.css`. No build step.
 
 Styles: `style.css` holds the 2027 editorial design (tokens, header, hero, overview, project cards, modal chrome, responsive). `style-visuals.css` holds the data visuals (SMED, OEE, Gantt, QR flow), project covers, reveal/motion and toast; it is loaded first so page rules win.
@@ -30,8 +30,9 @@ Styles: `style.css` holds the 2027 editorial design (tokens, header, hero, overv
 
 ## Architecture
 
-1. **Section 1 (`#overview`)** — Asymmetric 3-card Bento Grid: Profile & Shop-Floor Experience, Education / Certificates (DataCamp thumbnails linking to Google Drive) / Club Activities, and Functionally Grouped Core Tools.
-2. **Section 2 (`#projects`)** — 2×2 Outcome-First Featured Projects Grid with an accessible 4-part Detail Modal (`Context & Objective`, `Tools & Methodology`, `Deliverables`, `Key Outcomes`).
+1. **Hero (`#overview`)**: name, role, availability and four KPI figures.
+2. **Projects (`#projects`)**: 2×2 grid; each card has one result line and up to three tools, with the 4-part detail modal behind it.
+3. **Experience (`#experience`)**: intro and plant internships beside education, certificates, club activities and tools, then the contact bar.
 
 ## Adding your CV PDF
 
@@ -44,7 +45,7 @@ All bilingual UI strings (`I18N`) and project data (`PROJECTS`) live in `script.
 
 ## Project Visuals & Motion
 
-- Each project card opens with a window-framed cover (`cover` field in `PROJECTS`, rendered by `renderCover`): a 16:9 image (`small` 640px variant used via `srcset`) or a before/after `split`, an optional `LIVE` badge, and a KPI chip that counts up when the card is revealed. Cover sources are attached by `CoverLoader` ~600px before the card enters the viewport.
+- Each project card opens with a window-framed cover (`cover` field in `PROJECTS`, rendered by `renderCover`): a 16:9 image (`small` 640px variant used via `srcset`) or a before/after `split`, and an optional `LIVE` badge. Cover sources are attached by `CoverLoader` ~600px before the card enters the viewport.
 - Animated mini-charts (`renderViz` → `vizSmed`, `vizOee`, `vizGantt`, `vizQr`, chosen by `visual`) appear in the project modal and render in their final state under `prefers-reduced-motion`.
 - Tool chips get icons from `TOOL_ICON_RULES` (regex → icon key): brand marks from Simple Icons (CC0) for software and Lucide line icons for methods, served from one hidden `<symbol>` sprite. Excel, Power BI and Power Query have no open brand mark and use brand-colored generic glyphs.
 - Chart numbers come from the source documents: PRJ-01 SMED proposal (internal changeover ≈16.5′ → target ≤10′, 11 → 9 steps) and PRJ-02 OEE report (A 79.78% × P 60% × Q 85%). PRJ-03/04 charts are illustrative.

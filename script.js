@@ -177,6 +177,7 @@
       brandSub: 'Production Planning · Lean · Operations Analytics',
       navLabel: 'Điều hướng chính',
       navOverview: 'Giới thiệu',
+      navExperience: 'Kinh nghiệm',
       navProjects: 'Dự án',
       langGroup: 'Ngôn ngữ',
       quickContactLabel: 'Liên hệ nhanh',
@@ -193,21 +194,21 @@
       btnRequestCvShort: 'Nhận CV',
       cvRequestTitle: 'Gửi email để nhận CV',
       heroValue:
-        'Sinh viên năm cuối ngành Quản trị Kinh doanh (Khoa Quản lý Công nghiệp – ĐH Bách khoa TP.HCM) với kinh nghiệm qua 2 kỳ thực tập nhà máy tại Tập đoàn Thiên Long và Duy Tân Recycling. Có kỹ năng thực tế trong việc lập lịch sản xuất, đối soát tồn kho trên <strong>SAP (MM/PP)</strong> cho 217 mã màu và phân tích nguyên nhân dừng máy. Có khả năng dựng các công cụ số hóa dữ liệu tại xưởng bằng <strong>Excel VBA</strong>, <strong>Power BI</strong> và <strong>hệ thống báo cáo QR qua Google Sheets</strong> để theo dõi sản lượng cuối ca và thời gian dừng máy.',
+        'Sinh viên năm cuối Quản trị Kinh doanh, ĐH Bách khoa TP.HCM, đã thực tập tại 2 nhà máy: Thiên Long và Duy Tân. Tôi làm việc với SAP (MM/PP), Excel VBA và Power BI.',
       quickZaloAria: 'Nhắn Zalo (+84) 972 693 749',
       quickZaloTitle: 'Zalo: (+84) 972 693 749',
       cvRequestSubject: 'Yêu cầu CV — Phạm Anh Tuấn',
 
-      overviewEyebrow: '01 // SINH VIÊN NĂM CUỐI · ĐH BÁCH KHOA TP.HCM (HCMUT)',
+      overviewEyebrow: 'SINH VIÊN NĂM CUỐI · ĐH BÁCH KHOA TP.HCM (HCMUT)',
       heroName: 'Phạm Anh Tuấn',
-      kpi1Label: 'OEE đo được · máy tạo hạt HDPE',
-      kpi1Value: '≈40,7%',
+      kpi1Label: 'Lỗi 5S đã khắc phục · đợt đánh giá 18–20/11',
+      kpi1Value: '10/10',
       kpi2Label: 'Mã màu trong phạm vi hỗ trợ đối soát BOM/Routing',
       kpi2Value: '217',
-      kpi3Label: 'Lỗi 5S đã khắc phục · đợt đánh giá 18–20/11',
-      kpi3Value: '10/10',
-      kpi4Label: 'Video TikTok điều phối · dự án L’Oréal VN',
-      kpi4Value: '70+',
+      kpi3Label: 'Mục tiêu dừng máy đổi màu (từ ≈16,5′)',
+      kpi3Value: '≤10′',
+      kpi4Label: 'OEE hiện trạng đo được · máy tạo hạt HDPE',
+      kpi4Value: '≈40,7%',
       heroTagline:
         'Kế hoạch & Điều độ Sản xuất (Production Planning) · Hỗ trợ Cải tiến Lean/OEE & Tự động hóa Báo cáo',
       heroStatus: 'Sẵn sàng làm việc Full-time · TP.HCM · Đồng Nai · Bình Dương',
@@ -246,7 +247,7 @@
       toolGroup2: 'Dữ liệu, Tự động hóa & Báo cáo',
       toolBi: 'Power Query & Power BI (Cơ bản)',
 
-      projectsEyebrow: '02 // DỰ ÁN THỰC CHIẾN',
+      projectsEyebrow: 'DỰ ÁN THỰC CHIẾN',
       projectsTitle: 'Dự án Vận hành, Tự động hóa & Cải tiến',
       projectsSubtitle:
         'Bốn dự án thực tế tại nhà máy và công cụ điều độ sản xuất — nhấp vào từng thẻ để xem phân tích chi tiết 4 phần.',
@@ -324,6 +325,7 @@
       brandSub: 'Production Planning · Lean · Operations Analytics',
       navLabel: 'Primary navigation',
       navOverview: 'Overview',
+      navExperience: 'Experience',
       navProjects: 'Projects',
       langGroup: 'Language',
       quickContactLabel: 'Quick contact',
@@ -340,21 +342,21 @@
       btnRequestCvShort: 'Request CV',
       cvRequestTitle: 'Email me to receive my CV',
       heroValue:
-        'Final-year Business Administration student (School of Industrial Management – HCMUT) with hands-on experience from two plant internships at Thien Long Group and Duy Tan Recycling. Practical skills in production scheduling, inventory reconciliation on <strong>SAP (MM/PP)</strong> for 217 color SKUs, and machine downtime root-cause analysis. Able to build shop-floor data digitization tools using <strong>Excel VBA</strong>, <strong>Power BI</strong>, and <strong>QR-to-Google-Sheets reporting</strong> to track end-of-shift output and machine downtime.',
+        'Final-year Business Administration student at HCMUT with internships at two plants: Thien Long and Duy Tan. I work with SAP (MM/PP), Excel VBA and Power BI.',
       quickZaloAria: 'Message on Zalo (+84) 972 693 749',
       quickZaloTitle: 'Zalo: (+84) 972 693 749',
       cvRequestSubject: 'CV Request — Pham Anh Tuan',
 
-      overviewEyebrow: '01 // FINAL-YEAR STUDENT · HCMUT (SCHOOL OF INDUSTRIAL MANAGEMENT)',
+      overviewEyebrow: 'FINAL-YEAR STUDENT · HCMUT (SCHOOL OF INDUSTRIAL MANAGEMENT)',
       heroName: 'Pham Anh Tuan',
-      kpi1Label: 'Measured OEE · HDPE pelletizing line',
-      kpi1Value: '≈40.7%',
+      kpi1Label: '5S findings fixed · Nov 18–20 audit',
+      kpi1Value: '10/10',
       kpi2Label: 'Color SKUs in my BOM/Routing support scope',
       kpi2Value: '217',
-      kpi3Label: '5S findings fixed · Nov 18–20 audit',
-      kpi3Value: '10/10',
-      kpi4Label: 'TikTok videos coordinated · L’Oréal VN project',
-      kpi4Value: '70+',
+      kpi3Label: 'Color-changeover downtime target (from ≈16.5′)',
+      kpi3Value: '≤10′',
+      kpi4Label: 'Measured baseline OEE · HDPE pelletizing line',
+      kpi4Value: '≈40.7%',
       heroTagline:
         'Production Planning & Scheduling · Lean/OEE Improvement Support & Reporting Automation',
       heroStatus: 'Available for Full-Time Roles · HCMC · Dong Nai · Binh Duong',
@@ -393,7 +395,7 @@
       toolGroup2: 'Data, Automation & Reporting',
       toolBi: 'Power Query & Power BI (Basic)',
 
-      projectsEyebrow: '02 // FEATURED PROJECTS',
+      projectsEyebrow: 'FEATURED PROJECTS',
       projectsTitle: 'Operations, Automation & Improvement Projects',
       projectsSubtitle:
         'Four real-world plant initiatives and scheduling systems — open any card for the 4-part structured breakdown.',
@@ -477,7 +479,6 @@
         kind: 'split',
         before: { src: 'assets/images/projects/prj-01-5s-aisle-before.webp', width: 400, height: 299 },
         after: { src: 'assets/images/projects/prj-01-5s-aisle-after-480.webp', width: 480, height: 360 },
-        kpi: { to: 10, suffix: '/10', vi: 'lỗi 5S đã khắc phục', en: '5S findings fixed' },
         vi: { label: 'Xưởng Bút Lông · 5S 18–20/11', alt: 'Lối đi Xưởng Bút Lông trước và sau khi áp dụng 5S' },
         en: { label: 'Marker Workshop · 5S 18–20 Nov', alt: 'Marker Workshop aisle before and after the 5S clean-up' }
       },
@@ -549,10 +550,10 @@
       ],
       vi: {
         orgShort: 'Tập đoàn Thiên Long · Nhà máy Long Thành',
-        title: 'Hỗ trợ Dữ liệu SAP & Cải tiến SMED/5S tại Xưởng Bút Lông DTM',
+        title: 'SAP, SMED & 5S tại Xưởng Bút Lông',
         highlightBadge: 'Xử lý lỗi tồn kho COGI trong kỳ · Hỗ trợ đồng bộ BOM/Routing (phạm vi 217 mã màu)',
         summary:
-          'Hỗ trợ đồng bộ định mức BOM/Routing và xử lý lỗi treo tồn kho backflush (COGI) trên SAP cho 217 mã Bút Lông 2 đầu. Khắc phục 10/10 điểm chưa đạt đợt đánh giá 5S (18–20/11) và xây dựng đề xuất SMED đổi màu với mục tiêu giảm dừng máy từ ≈16,5 phút xuống ≤10 phút.',
+          'Khắc phục 10/10 lỗi 5S; đề xuất SMED với mục tiêu dừng máy đổi màu ≤10 phút.',
         timeframeContext:
           '05/2026 – 11/2026 | Thực tập sinh Kế hoạch & Điều độ sản xuất (KHSX) tại Nhà máy Long Thành, Tập đoàn Thiên Long (KCN Long Thành, Đồng Nai).',
         objective:
@@ -571,10 +572,10 @@
       },
       en: {
         orgShort: 'Thien Long Group · Long Thanh Plant',
-        title: 'SAP Data Support & SMED/5S Improvement at DTM Marker Workshop',
+        title: 'SAP, SMED & 5S at the Marker Workshop',
         highlightBadge: 'Resolved COGI Errors · Supported BOM/Routing Alignment (217-SKU scope)',
         summary:
-          'Supported BOM/Routing alignment and resolved SAP backflush posting errors (COGI) across 217 Dual Tip Marker SKUs. Closed 10/10 findings in the Nov 18–20 5S audit and drafted an SMED color-changeover proposal targeting a downtime cut from ≈16.5 to ≤10 minutes.',
+          'Closed 10/10 5S findings; proposed SMED with a ≤10-minute changeover target.',
         timeframeContext:
           '05/2026 – 11/2026 | Production Planning & Scheduling Intern at Long Thanh Plant, Thien Long Group (Long Thanh IP, Dong Nai).',
         objective:
@@ -604,7 +605,6 @@
         small: 'assets/images/projects/prj-02-cover-640.webp',
         width: 1200,
         height: 675,
-        kpi: { to: 40.7, decimals: 1, prefix: 'OEE ', suffix: '%', vi: 'A × P × Q · máy tạo hạt HDPE', en: 'A × P × Q · HDPE pelletizer' },
         vi: { label: 'DUYTAN Recycling · Xưởng F2', alt: 'Phối cảnh poster truyền thông nội bộ 5S và an toàn tại xưởng F2' },
         en: { label: 'DUYTAN Recycling · Workshop F2', alt: 'Mock-up of 5S and safety communication posters in workshop F2' }
       },
@@ -646,10 +646,10 @@
       ],
       vi: {
         orgShort: 'DUYTAN Recycling · Bộ phận Sản xuất',
-        title: 'Đánh giá Hiệu suất Thiết bị Toàn phần (OEE) & Phân tích Nguyên nhân Gốc rễ Máy tạo hạt nhựa HDPE',
+        title: 'OEE máy tạo hạt nhựa HDPE',
         highlightBadge: 'Đo hiện trạng OEE ≈40,7% (A 79,8% · P 60% · Q 85%) · Đề xuất cải tiến bồn trộn HDPE',
         summary:
-          'Đo hiện trạng OEE cụm máy tạo hạt nhựa tái chế HDPE tại xưởng F2 đạt ≈40,7% (A 79,8% · P 60% · Q 85%), dùng 5 Whys truy tìm nguyên nhân gốc khiến hiệu suất (P) thấp. Từ đó đề xuất cải tiến bồn trộn và triển khai bộ bảng truyền thông 5S/an toàn tại xưởng.',
+          'OEE đo được ≈40,7%; thành phần thấp nhất là Hiệu suất (60%).',
         timeframeContext:
           '06/2025 – 08/2025 | Thực tập sinh Bộ phận Sản xuất tại Nhà máy Nhựa Tái chế Duy Tân (DUYTAN Recycling).',
         objective:
@@ -667,10 +667,10 @@
       },
       en: {
         orgShort: 'DUYTAN Recycling · Production Dept.',
-        title: 'Overall Equipment Effectiveness (OEE) Evaluation & Root-Cause Analysis for HDPE Pelletizing Line',
+        title: 'OEE of an HDPE Pelletizing Line',
         highlightBadge: 'Measured Baseline OEE ≈40.7% (A 79.8% · P 60% · Q 85%) · Mixing-Tank Improvement Proposal',
         summary:
-          'Measured baseline OEE on HDPE recycled-plastic pelletizing lines in workshop F2 at ≈40.7% (A 79.8% · P 60% · Q 85%), using 5 Whys to investigate why Performance (60%) was low. Delivered a mixing-tank improvement proposal and printed on-site 5S/safety boards.',
+          'Measured OEE ≈40.7%; Performance (60%) was the lowest factor.',
         timeframeContext:
           '06/2025 – 08/2025 | Production Department Intern at Duy Tan Recycling Plant (DUYTAN Recycling).',
         objective:
@@ -699,7 +699,6 @@
         small: 'assets/images/projects/prj-03-cover-640.webp?v=20261123',
         width: 1200,
         height: 675,
-        kpi: { to: 12, suffix: ' SKU', vi: 'dữ liệu mẫu · 3 máy song song', en: 'sample data · 3 parallel machines' },
         vi: { label: 'Công cụ Excel điều độ sản xuất', alt: 'Công cụ Excel điều độ sản xuất: biểu đồ Gantt theo ca 3 máy song song đã ẩn danh 100% theo NDA' },
         en: { label: 'Excel Production Scheduling Tool', alt: 'Excel production scheduling tool: 100% NDA-sanitized 3-machine shift Gantt chart' }
       },
@@ -735,7 +734,7 @@
         title: 'Công cụ Excel Điều độ Sản xuất',
         highlightBadge: 'Excel VBA (.xlsm) · Xếp lịch song song 3 máy theo Gantt & Heijunka',
         summary:
-          'Tự xây dựng công cụ Excel chạy cục bộ (.xlsm) hỗ trợ xếp lịch chạy song song 3 máy theo nguyên lý Heijunka, tự động chèn khoảng đổi mã SMED, kiểm soát trạng thái bán thành phẩm (BTP), trực quan hóa biểu đồ Gantt theo ca (lưới 15 phút/ô) và tra cứu Phiếu lệnh sản xuất.',
+          'Xếp lịch 3 máy song song theo Heijunka, tự chèn thời gian đổi mã.',
         timeframeContext:
           '11/2026 | Công cụ điều độ sản xuất chạy cục bộ trên Microsoft Excel — thiết kế vận hành offline để bảo mật dữ liệu kế hoạch nội bộ (không đưa lên web hay chia sẻ file gốc công khai).',
         objective:
@@ -755,7 +754,7 @@
         title: 'Excel Production Scheduling Tool',
         highlightBadge: 'Excel VBA (.xlsm) · Parallel 3-Machine Gantt & Heijunka Scheduling',
         summary:
-          'Built a local Excel workbook (.xlsm) to schedule multi-SKU orders across 3 parallel machines using Heijunka leveling, automatic SMED changeover insertion, WIP availability checks, a 15-minute shift Gantt chart, and an integrated Work Order view.',
+          'Schedules 3 parallel machines with Heijunka and auto-inserted changeovers.',
         timeframeContext:
           '11/2026 | Local Microsoft Excel scheduling tool — designed to run 100% offline so factory production plans stay strictly confidential (no public web deployment or file sharing).',
         objective:
@@ -783,7 +782,6 @@
         small: 'assets/images/projects/prj-04-cover-640.webp',
         width: 1200,
         height: 675,
-        kpi: { to: 19, suffix: '', vi: 'mã dừng máy · Power BI · VBA · QR', en: 'downtime codes · Power BI · VBA · QR' },
         vi: { label: 'Power BI · Form VBA · Báo cáo QR', alt: 'Dashboard Power BI tổng quan hiệu suất sản xuất Xưởng DTM (dữ liệu giả lập đã che mờ số liệu nhạy cảm)' },
         en: { label: 'Power BI · VBA Form · QR Report', alt: 'Power BI production performance overview dashboard for DTM Workshop (NDA-sanitized simulated data)' }
       },
@@ -872,10 +870,10 @@
       ],
       vi: {
         orgShort: 'Tập đoàn Thiên Long · Xưởng Bút Lông DTM',
-        title: 'Số hóa Báo cáo Đóng gói qua QR, Form Excel VBA & Dashboard OEE (Excel / Power BI)',
+        title: 'Báo cáo Ca qua QR & Dashboard OEE',
         highlightBadge: 'Dashboard Power BI 2 trang (NDA-Sanitized) · Form VBA 19 mã lỗi · Báo cáo QR → Sheets',
         summary:
-          'Số hóa báo cáo sản lượng đóng gói cuối ca bằng mã QR → Google Form → Google Sheets thay sổ giấy; xây Form nhập liệu Excel VBA (19 mã dừng máy) kết hợp Dashboard Excel OEE và Dashboard Power BI 2 trang phân tích hiệu suất khả dụng & nguyên nhân dừng máy theo tháng, công đoạn, ca làm việc.',
+          'Báo cáo sản lượng đóng gói cuối ca bằng mã QR, thay sổ giấy.',
         timeframeContext:
           '07/2026 & 10/2026 – 11/2026 | Xây dựng phục vụ quản lý vận hành tại Xưởng Bút Lông DTM, Tập đoàn Thiên Long (số liệu minh họa trên portfolio đã ẩn danh theo NDA).',
         objective:
@@ -893,10 +891,10 @@
       },
       en: {
         orgShort: 'Thien Long Group · DTM Marker Workshop',
-        title: 'QR Packaging Reporting, Excel VBA Form & OEE / Downtime Dashboards (Excel & Power BI)',
+        title: 'QR Shift Reporting & OEE Dashboards',
         highlightBadge: '2-Page Power BI Dashboard (NDA-Sanitized) · 19-Code VBA Form · Shift QR → Sheets',
         summary:
-          'Digitized end-of-shift packaging output logs via QR → Google Forms → Google Sheets; built an Excel VBA entry form (19 downtime codes) feeding a monthly Excel OEE dashboard and a 2-page interactive Power BI dashboard analyzing Availability and downtime root causes by month, stage, and shift.',
+          'End-of-shift packaging output is reported by QR code instead of paper logs.',
         timeframeContext:
           '07/2026 & 10/2026 – 11/2026 | Built for shop-floor operations tracking at the DTM Marker Workshop, Thien Long Group (portfolio dashboard figures NDA-sanitized).',
         objective:
@@ -982,7 +980,7 @@
     toastText: $('copy-toast-text')
   };
 
-  const SECTION_IDS = ['overview', 'projects'];
+  const SECTION_IDS = ['overview', 'projects', 'experience'];
   const sections = SECTION_IDS.map((id) => $(id)).filter(Boolean);
 
   function escapeHtml(str) {
@@ -1385,7 +1383,6 @@
     const cv = project.cover;
     if (!cv) return '';
     const c = cv[currentLang];
-    const k = cv.kpi;
     // Sources are attached by CoverLoader when the card nears the viewport, so cover images never
     // compete with first paint (native lazy-loading starts them ~1250px early and ignores the wipe mask).
     const img = (im, cls) => {
@@ -1413,18 +1410,8 @@
            </span>`
         : img(cv, 'cover-img');
 
-    const kpiValue = k ? `${k.prefix || ''}${formatNumber(k.to, k.decimals || 0)}${k.suffix || ''}` : '';
-    const kpi = k
-      ? `<span class="cover-kpi">
-           <b>${escapeHtml(kpiValue)}</b>
-           <span>${escapeHtml(k[currentLang])}</span>
-         </span>`
-      : '';
     const live = cv.live ? '<span class="cover-live"><i aria-hidden="true"></i>LIVE</span>' : '';
-    const kpiText = k
-      ? `${k.prefix || ''}${formatNumber(k.to, k.decimals || 0)}${k.suffix || ''} ${k[currentLang]}`
-      : '';
-    const label = [c.alt, kpiText, cv.live ? 'LIVE' : ''].filter(Boolean).join(' — ');
+    const label = [c.alt, cv.live ? 'LIVE' : ''].filter(Boolean).join(' — ');
     const state = opts && opts.played ? ' is-on no-anim' : '';
 
     return `
@@ -1434,7 +1421,7 @@
           <span class="cover-label">${escapeHtml(c.label)}</span>
         </figcaption>
         <div class="cover-media" role="img" aria-label="${escapeHtml(label)}">
-          ${media}${live}${kpi}
+          ${media}${live}
         </div>
       </figure>`;
   }
@@ -1739,15 +1726,10 @@
             <button type="button" class="project-open" aria-haspopup="dialog">${escapeHtml(c.title)}</button>
           </h3>
 
-          <div class="project-outcome-badge">
-            <i data-lucide="circle-check" class="icon-xs"></i>
-            <span>${escapeHtml(c.highlightBadge)}</span>
-          </div>
-
           <p class="project-summary">${escapeHtml(c.summary)}</p>
 
           <ul class="project-tags">
-            ${project.tools.map((tool) => `<li class="tech-tag">${toolLabel(tool)}</li>`).join('')}
+            ${project.tools.slice(0, 3).map((tool) => `<li class="tech-tag">${toolLabel(tool)}</li>`).join('')}
           </ul>
 
           <div class="project-card-footer">

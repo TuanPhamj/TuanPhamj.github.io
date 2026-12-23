@@ -77,8 +77,8 @@
        No third-party font requests, so visitors' IPs are not sent to Google. -->
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
-  <link rel="stylesheet" href="style-visuals.css?v=20261222" />
-  <link rel="stylesheet" href="style.css?v=20261222" />
+  <link rel="stylesheet" href="style-visuals.css?v=20261223" />
+  <link rel="stylesheet" href="style.css?v=20261223" />
   <link rel="stylesheet" href="print.css" media="print" />
 
   <!-- Lucide icons (ISC, v0.469.0), vendored locally. script.js falls back to an inline SVG icon set if blocked. -->
@@ -124,6 +124,9 @@
         </a>
         <a href="#projects" class="nav-link" data-section="projects">
           <span data-i18n="navProjects">Dự án</span>
+        </a>
+        <a href="#experience" class="nav-link" data-section="experience">
+          <span data-i18n="navExperience">Kinh nghiệm</span>
         </a>
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
       </nav>
@@ -238,6 +241,10 @@
           <i data-lucide="folder-kanban" class="icon-sm"></i>
           <span data-i18n="navProjects">Dự án</span>
         </a>
+        <a href="#experience" class="mobile-nav-link" data-section="experience">
+          <i data-lucide="briefcase" class="icon-sm"></i>
+          <span data-i18n="navExperience">Kinh nghiệm</span>
+        </a>
 
         <div class="mobile-drawer-divider" aria-hidden="true"></div>
 
@@ -294,7 +301,7 @@
       <div class="overview-ambient" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-stage" data-tilt data-tilt-max="2">
-          <p class="eyebrow-code hero-seq" style="--seq:0" data-i18n="overviewEyebrow">01 // SINH VIÊN NĂM CUỐI · ĐH BÁCH KHOA TP.HCM (HCMUT)</p>
+          <p class="eyebrow-code hero-seq" style="--seq:0" data-i18n="overviewEyebrow">SINH VIÊN NĂM CUỐI · ĐH BÁCH KHOA TP.HCM (HCMUT)</p>
 
           <h1 class="hero-title hero-seq" style="--seq:1" id="hero-name-heading" data-i18n="heroName">Phạm Anh Tuấn</h1>
 
@@ -303,6 +310,10 @@
           </p>
 
           <div class="hero-cta-row hero-seq" style="--seq:3">
+            <p class="status-pill" data-loop>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="heroStatus">Sẵn sàng làm việc Full-time · TP.HCM · Đồng Nai · Bình Dương</span>
+            </p>
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary btn-lg">
                 <span data-i18n="btnExploreProjects">Xem Dự án</span>
@@ -317,37 +328,62 @@
                 <span data-i18n="btnRequestCv">Nhận CV qua email</span>
               </a>
             </div>
-            <p class="status-pill" data-loop>
-              <span class="status-dot" aria-hidden="true"></span>
-              <span data-i18n="heroStatus">Sẵn sàng làm việc Full-time · TP.HCM · Đồng Nai · Bình Dương</span>
-            </p>
           </div>
 
           <dl class="kpi-strip hero-seq" style="--seq:4" data-scroll-3d data-scroll-3d-max="6">
             <div class="kpi-item" data-tilt data-tilt-max="4">
-              <dt class="kpi-label" data-i18n="kpi1Label">OEE đo được · máy tạo hạt HDPE</dt>
-              <dd class="kpi-value mono" data-i18n="kpi1Value">≈40,7%</dd>
+              <dt class="kpi-label" data-i18n="kpi1Label">Lỗi 5S đã khắc phục · đợt đánh giá 18–20/11</dt>
+              <dd class="kpi-value mono" data-i18n="kpi1Value">10/10</dd>
             </div>
             <div class="kpi-item" data-tilt data-tilt-max="4">
               <dt class="kpi-label" data-i18n="kpi2Label">Mã màu trong phạm vi hỗ trợ đối soát BOM/Routing</dt>
               <dd class="kpi-value mono" data-i18n="kpi2Value">217</dd>
             </div>
             <div class="kpi-item" data-tilt data-tilt-max="4">
-              <dt class="kpi-label" data-i18n="kpi3Label">Lỗi 5S đã khắc phục · đợt đánh giá 18–20/11</dt>
-              <dd class="kpi-value mono" data-i18n="kpi3Value">10/10</dd>
+              <dt class="kpi-label" data-i18n="kpi3Label">Mục tiêu dừng máy đổi màu (từ ≈16,5′)</dt>
+              <dd class="kpi-value mono" data-i18n="kpi3Value">≤10′</dd>
             </div>
             <div class="kpi-item" data-tilt data-tilt-max="4">
-              <dt class="kpi-label" data-i18n="kpi4Label">Video TikTok điều phối · dự án L’Oréal VN</dt>
-              <dd class="kpi-value mono" data-i18n="kpi4Value">70+</dd>
+              <dt class="kpi-label" data-i18n="kpi4Label">OEE hiện trạng đo được · máy tạo hạt HDPE</dt>
+              <dd class="kpi-value mono" data-i18n="kpi4Value">≈40,7%</dd>
             </div>
           </dl>
         </div>
+      </div>
+    </section>
 
+    <!-- ================================================================
+         SECTION 2 (#projects): Dự án Thực chiến (2x2 Grid + Detail Modal)
+         ================================================================ -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow" data-i18n="projectsEyebrow">DỰ ÁN THỰC CHIẾN</p>
+          <h2 class="section-title" id="projects-title" data-scroll-3d data-scroll-3d-max="10" data-i18n="projectsTitle">Dự án Vận hành, Tự động hóa &amp; Cải tiến</h2>
+          <p class="section-subtitle" data-i18n="projectsSubtitle">
+            Bốn dự án thực tế tại nhà máy và công cụ điều độ sản xuất — nhấp vào từng thẻ để xem phân tích chi tiết 4 phần.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" data-reveal-group></div>
+
+        <noscript>
+          <p class="noscript-note">
+            Cần bật JavaScript để mở chi tiết dự án. Tóm tắt: (1) Hỗ trợ dữ liệu SAP &amp; cải tiến SMED/5S tại Xưởng Bút Lông DTM – Tập đoàn Thiên Long; (2) Đánh giá OEE &amp; 5 Whys máy tạo hạt HDPE – DUYTAN Recycling; (3) Công cụ Excel điều độ sản xuất; (4) Hệ thống theo dõi năng suất đóng gói qua QR, Form Excel VBA &amp; Dashboard OEE / Power BI.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- SECTION 3 (#experience): experience, education, tools, contact -->
+    <section class="section section-experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <h2 class="sr-only" id="experience-title" data-i18n="navExperience">Kinh nghiệm</h2>
         <div class="overview-bento-grid">
           <!-- Bento Card 1: Profile, Readiness & Shop-Floor Experience -->
           <article class="bento-card bento-profile reveal-item">
             <p class="hero-value" data-i18n-html="heroValue">
-              Sinh viên năm cuối ngành Quản trị Kinh doanh (Khoa Quản lý Công nghiệp – ĐH Bách khoa TP.HCM) với kinh nghiệm qua 2 kỳ thực tập nhà máy tại Tập đoàn Thiên Long và Duy Tân Recycling. Có kỹ năng thực tế trong việc lập lịch sản xuất, đối soát tồn kho trên <strong>SAP (MM/PP)</strong> cho 217 mã màu và phân tích nguyên nhân dừng máy. Có khả năng dựng các công cụ số hóa dữ liệu tại xưởng bằng <strong>Excel VBA</strong>, <strong>Power BI</strong> và <strong>hệ thống báo cáo QR qua Google Sheets</strong> để theo dõi sản lượng cuối ca và thời gian dừng máy.
+              Sinh viên năm cuối Quản trị Kinh doanh, ĐH Bách khoa TP.HCM, đã thực tập tại 2 nhà máy: Thiên Long và Duy Tân. Tôi làm việc với SAP (MM/PP), Excel VBA và Power BI.
             </p>
 
             <!-- Concise Impact-Driven Shop-Floor Experience Highlights -->
@@ -391,62 +427,9 @@
                 </li>
               </ul>
             </div>
-
-            <!-- Primary CTAs + Inline Contact Bar -->
-            <div class="profile-footer">
-              <div class="inline-contact-bar" data-i18n-attr="aria-label:contactBarAria" aria-label="Thông tin liên hệ trực tiếp">
-                <span class="contact-entry">
-                  <i data-lucide="mail" class="icon-xs"></i>
-                  <a href="mailto:phamanhtuan802@gmail.com" class="contact-link mono">phamanhtuan802@gmail.com</a>
-                  <button
-                    type="button"
-                    class="btn-micro-copy copy-email-trigger"
-                    data-email="phamanhtuan802@gmail.com"
-                    data-i18n-attr="aria-label:btnCopyEmailAria;title:btnCopyEmailTitle"
-                    aria-label="Sao chép email phamanhtuan802@gmail.com"
-                    title="Sao chép Email"
-                  >
-                    <span class="icon-swap" aria-hidden="true">
-                      <i data-lucide="copy" class="icon-xs icon-swap-a"></i>
-                      <i data-lucide="check" class="icon-xs icon-swap-b"></i>
-                    </span>
-                  </button>
-                </span>
-
-                <span class="contact-entry">
-                  <i data-lucide="phone" class="icon-xs"></i>
-                  <a href="tel:+84972693749" class="contact-link mono">(+84) 972 693 749</a>
-                  <button
-                    type="button"
-                    class="btn-inline-copy copy-phone-trigger"
-                    data-phone="+84972693749"
-                    data-i18n-attr="aria-label:btnCopyPhoneAria"
-                    aria-label="Sao chép số điện thoại / Zalo +84972693749"
-                  >
-                    <span class="icon-swap" aria-hidden="true">
-                      <i data-lucide="copy" class="icon-xs icon-swap-a"></i>
-                      <i data-lucide="check" class="icon-xs icon-swap-b"></i>
-                    </span>
-                    <span class="copy-phone-label" data-i18n="btnCopyPhone">Sao chép</span>
-                  </button>
-                </span>
-
-                <span class="contact-entry">
-                  <svg class="icon-xs brand-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></svg>
-                  <a href="https://zalo.me/0972693749" target="_blank" rel="noopener noreferrer" class="contact-link mono" data-i18n-attr="aria-label:quickZaloAria" aria-label="Nhắn Zalo (+84) 972 693 749">Zalo</a>
-                </span>
-
-                <span class="contact-entry">
-                  <svg class="icon-xs brand-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                  </svg>
-                  <a href="https://github.com/TuanPhamj" target="_blank" rel="noopener noreferrer" class="contact-link mono">github.com/TuanPhamj</a>
-                </span>
-              </div>
-            </div>
           </article>
 
+          <div class="bento-side">
           <!-- Bento Card 2: Education, Certification & Leadership -->
           <section class="bento-card bento-credentials reveal-item" aria-labelledby="credentials-card-title">
             <div class="bento-card-header">
@@ -576,30 +559,62 @@
               </div>
             </div>
           </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION 2 (#projects): Dự án Thực chiến (2x2 Grid + Detail Modal)
-         ================================================================ -->
-    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-i18n="projectsEyebrow">02 // DỰ ÁN THỰC CHIẾN</p>
-          <h2 class="section-title" id="projects-title" data-scroll-3d data-scroll-3d-max="10" data-i18n="projectsTitle">Dự án Vận hành, Tự động hóa &amp; Cải tiến</h2>
-          <p class="section-subtitle" data-i18n="projectsSubtitle">
-            Bốn dự án thực tế tại nhà máy và công cụ điều độ sản xuất — nhấp vào từng thẻ để xem phân tích chi tiết 4 phần.
-          </p>
+          </div>
         </div>
 
-        <div class="projects-grid" id="projects-grid" data-reveal-group></div>
+            <!-- Primary CTAs + Inline Contact Bar -->
+            <div class="profile-footer">
+              <div class="inline-contact-bar" data-i18n-attr="aria-label:contactBarAria" aria-label="Thông tin liên hệ trực tiếp">
+                <span class="contact-entry">
+                  <i data-lucide="mail" class="icon-xs"></i>
+                  <a href="mailto:phamanhtuan802@gmail.com" class="contact-link mono">phamanhtuan802@gmail.com</a>
+                  <button
+                    type="button"
+                    class="btn-micro-copy copy-email-trigger"
+                    data-email="phamanhtuan802@gmail.com"
+                    data-i18n-attr="aria-label:btnCopyEmailAria;title:btnCopyEmailTitle"
+                    aria-label="Sao chép email phamanhtuan802@gmail.com"
+                    title="Sao chép Email"
+                  >
+                    <span class="icon-swap" aria-hidden="true">
+                      <i data-lucide="copy" class="icon-xs icon-swap-a"></i>
+                      <i data-lucide="check" class="icon-xs icon-swap-b"></i>
+                    </span>
+                  </button>
+                </span>
 
-        <noscript>
-          <p class="noscript-note">
-            Cần bật JavaScript để mở chi tiết dự án. Tóm tắt: (1) Hỗ trợ dữ liệu SAP &amp; cải tiến SMED/5S tại Xưởng Bút Lông DTM – Tập đoàn Thiên Long; (2) Đánh giá OEE &amp; 5 Whys máy tạo hạt HDPE – DUYTAN Recycling; (3) Công cụ Excel điều độ sản xuất; (4) Hệ thống theo dõi năng suất đóng gói qua QR, Form Excel VBA &amp; Dashboard OEE / Power BI.
-          </p>
-        </noscript>
+                <span class="contact-entry">
+                  <i data-lucide="phone" class="icon-xs"></i>
+                  <a href="tel:+84972693749" class="contact-link mono">(+84) 972 693 749</a>
+                  <button
+                    type="button"
+                    class="btn-inline-copy copy-phone-trigger"
+                    data-phone="+84972693749"
+                    data-i18n-attr="aria-label:btnCopyPhoneAria"
+                    aria-label="Sao chép số điện thoại / Zalo +84972693749"
+                  >
+                    <span class="icon-swap" aria-hidden="true">
+                      <i data-lucide="copy" class="icon-xs icon-swap-a"></i>
+                      <i data-lucide="check" class="icon-xs icon-swap-b"></i>
+                    </span>
+                    <span class="copy-phone-label" data-i18n="btnCopyPhone">Sao chép</span>
+                  </button>
+                </span>
+
+                <span class="contact-entry">
+                  <svg class="icon-xs brand-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></svg>
+                  <a href="https://zalo.me/0972693749" target="_blank" rel="noopener noreferrer" class="contact-link mono" data-i18n-attr="aria-label:quickZaloAria" aria-label="Nhắn Zalo (+84) 972 693 749">Zalo</a>
+                </span>
+
+                <span class="contact-entry">
+                  <svg class="icon-xs brand-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                  <a href="https://github.com/TuanPhamj" target="_blank" rel="noopener noreferrer" class="contact-link mono">github.com/TuanPhamj</a>
+                </span>
+              </div>
+            </div>
       </div>
     </section>
   </main>
@@ -613,6 +628,7 @@
       <nav class="footer-links" data-i18n-attr="aria-label:footerNavLabel" aria-label="Liên kết chân trang">
         <a href="#overview" data-i18n="navOverview">Giới thiệu</a>
         <a href="#projects" data-i18n="navProjects">Dự án</a>
+        <a href="#experience" data-i18n="navExperience">Kinh nghiệm</a>
         <a href="mailto:phamanhtuan802@gmail.com">Email</a>
         <a href="tel:+84972693749" class="mono">(+84) 972 693 749</a>
         <a href="https://zalo.me/0972693749" target="_blank" rel="noopener noreferrer">Zalo</a>
@@ -744,6 +760,6 @@
     <span id="copy-toast-text"></span>
   </div>
 
-  <script src="script.js?v=20261222c"></script>
+  <script src="script.js?v=20261223"></script>
 </body>
 </html>
