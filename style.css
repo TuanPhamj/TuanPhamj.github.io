@@ -1,6 +1,6 @@
 /* ==========================================================================
    Phạm Anh Tuấn — Portfolio, 2027 redesign: "Editorial engineering"
-   Warm paper background, ink typography, one blue accent, hairline structure.
+   White background, black typography, one blue accent, hairline structure.
    Visual components (charts, covers, motion) live in style-visuals.css and read
    the tokens below, so keep the --viz-* / --status-* / --ease-* names.
    ========================================================================== */
@@ -8,10 +8,10 @@
 /* ---------- 1. Tokens ---------- */
 :root {
   /* Surfaces */
-  --bg-primary: #F5F4EF;            /* paper */
-  --bg-alt: #ECEBE4;                /* alternate section, slightly deeper paper */
+  --bg-primary: #FFFFFF;
+  --bg-alt: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-subtle: #FAF9F5;
+  --surface-subtle: #FFFFFF;
 
   /* Lines */
   --border-light: #E6E4DC;
@@ -26,10 +26,10 @@
   --accent-soft: #E6ECFB;
   --accent-soft-text: #1E3A8A;
 
-  /* Text (AA on paper and white) */
-  --text-heading: #13161E;
-  --text-body: #373D4A;
-  --text-muted: #596072;
+  /* Text: black on white */
+  --text-heading: #000000;
+  --text-body: #000000;
+  --text-muted: #000000;
 
   /* Elevation: almost flat, structure comes from hairlines */
   --shadow-card: 0 1px 0 rgba(19, 22, 30, 0.04);
@@ -63,7 +63,7 @@
   --dur-reveal: 560ms;
   --dur-slow: 720ms;
 
-  /* Data-viz & status (charts keep their meaning; tuned for paper) */
+  /* Data-viz & status (charts keep their meaning; tuned for white) */
   --status-live: #15803D;
   --viz-int: #D97706;
   --viz-int-ink: #92400E;
@@ -296,7 +296,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 244, 239, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid transparent;

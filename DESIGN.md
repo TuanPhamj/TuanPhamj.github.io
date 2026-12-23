@@ -3,7 +3,7 @@
 Read this before changing any UI. It records what this site has committed to, so
 edits (by people or AI coding agents) do not drift toward a generic template.
 
-Direction: **editorial engineering**. Paper ground, ink type, one blue, hairlines.
+Direction: **editorial engineering**. White ground, black type, one blue, hairlines.
 Readers: recruiters in manufacturing, operations and data. They scan for proof, so
 numbers and project outcomes lead and decoration stays out of the way.
 
@@ -20,8 +20,8 @@ numbers and project outcomes lead and decoration stays out of the way.
 
 - `--accent-primary` is the only accent. Orange and green appear only where they carry
   meaning in a chart or a status.
-- Always use tokens from `:root` in `style.css`. Text must reach WCAG AA on both paper
-  and white.
+- Always use tokens from `:root` in `style.css`. Text is black on white; accent text must reach WCAG AA
+  on white.
 - Banned: purple/indigo gradients, gradient text, neon glows, blurred colour blobs.
 
 ## Space and structure
