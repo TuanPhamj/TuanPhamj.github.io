@@ -247,6 +247,28 @@ button {
   font-weight: 600;
 }
 
+/* Copy buttons: no native button chrome */
+.btn-micro-copy,
+.btn-inline-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.btn-micro-copy {
+  min-width: 36px;
+}
+
+.btn-micro-copy:hover {
+  color: var(--accent-primary);
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -260,10 +282,13 @@ button {
   transition: color var(--dur-fast), border-color var(--dur-fast);
 }
 
-.icon-btn:hover,
-.btn-inline-copy:hover {
+.icon-btn:hover {
   color: var(--accent-primary);
   border-color: var(--accent-primary);
+}
+
+.btn-inline-copy:hover {
+  color: var(--accent-primary);
 }
 
 /* ---------- 4. Header ---------- */
@@ -672,7 +697,6 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
-  margin-top: clamp(56px, 8vw, 96px);
   align-items: start;
 }
 
@@ -713,11 +737,6 @@ button {
   font-weight: 500;
   letter-spacing: -0.01em;
   max-width: 62ch;
-}
-
-.hero-value strong {
-  color: var(--accent-primary-hover);
-  font-weight: 700;
 }
 
 .experience-block {
@@ -803,9 +822,12 @@ button {
   font-weight: 650;
 }
 
-/* Right column: credentials, club, tools as stacked blocks */
-.overview-bento-grid > .bento-card:nth-child(2) {
+/* Right column: credentials, club and tools stacked */
+.bento-side {
+  display: flex;
+  flex-direction: column;
   gap: 36px;
+  min-width: 0;
 }
 
 .bento-credentials,
@@ -1133,24 +1155,6 @@ button {
 
 .project-card {
   position: relative;
-}
-
-.project-outcome-badge {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border-left: 3px solid var(--accent-primary);
-  background: var(--accent-soft);
-  color: var(--accent-soft-text);
-  font-size: 0.88rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.project-outcome-badge .lucide {
-  margin-top: 3px;
-  flex-shrink: 0;
 }
 
 .project-summary {
